@@ -1,0 +1,484 @@
+/**
+ * ProServe Hub — Main Interactive Script
+ * Powers homepage previews, multi-page services, gallery lightbox,
+ * dynamic service-details.html, tip-details.html, reviews, and booking forms.
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  initNavbarScroll();
+  initHeroSwiper();
+  initOdometerStats();
+  initServicesSection();
+  initGallerySection();
+  initTipsSection();
+  initReviewsSection();
+  initContactForm();
+  initServiceDetailsPage();
+  initTipDetailsPage();
+});
+
+/* ---------- Hero Slider (Swiper.js) ---------- */
+function initHeroSwiper() {
+  const swiperEl = document.querySelector(".heroSwiper");
+  if (!swiperEl || typeof Swiper === "undefined") return;
+
+  new Swiper(swiperEl, {
+    loop: true,
+    effect: "fade",
+    fadeEffect: { crossFade: true },
+    speed: 900,
+    autoplay: {
+      delay: 4500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true
+    },
+    pagination: {
+      el: ".heroSwiper .swiper-pagination",
+      clickable: true
+    },
+    navigation: {
+      nextEl: ".heroSwiper .swiper-button-next",
+      prevEl: ".heroSwiper .swiper-button-prev"
+    }
+  });
+}
+
+/* ---------- Odometer / Count-Up Stats Animation ---------- */
+function initOdometerStats() {
+  const counters = document.querySelectorAll(".odometer-stat");
+  if (!counters.length) return;
+
+  const animateCounter = (el) => {
+    if (el.dataset.animated === "true") return;
+    el.dataset.animated = "true";
+
+    const target = parseFloat(el.dataset.target) || 0;
+    const decimals = parseInt(el.dataset.decimals, 10) || 0;
+    const suffix = el.dataset.suffix || "";
+    const duration = 1600;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = current.toFixed(decimals) + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target.toFixed(decimals) + suffix;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    counters.forEach((el) => observer.observe(el));
+  } else {
+    counters.forEach(animateCounter);
+  }
+}
+
+/* ---------- Sticky Navbar Shadow ---------- */
+function initNavbarScroll() {
+  const navbar = document.getElementById("mainNavbar");
+  if (!navbar) return;
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 30);
+  });
+}
+
+/* ---------- Services Rendering, Search & Category Filter ---------- */
+function initServicesSection() {
+  const grid = document.getElementById("servicesGrid");
+  if (!grid || typeof SERVICES_DATA === "undefined") return;
+
+  const filterContainer = document.getElementById("serviceFilterPills");
+  const searchInput = document.getElementById("serviceSearchInput");
+  let activeCategory = "All";
+  let searchQuery = "";
+
+  function renderServices() {
+    const filtered = SERVICES_DATA.filter((svc) => {
+      const matchesCat = activeCategory === "All" || svc.category === activeCategory;
+      const q = searchQuery.toLowerCase();
+      const matchesSearch =
+        !q ||
+        svc.title.toLowerCase().includes(q) ||
+        svc.category.toLowerCase().includes(q) ||
+        svc.shortDesc.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="col-12 text-center py-5">
+          <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+          <h5>No matching services found</h5>
+          <p class="text-muted">Try clearing your search or selecting "All Services".</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map(
+        (svc) => `
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card">
+            <div class="service-thumb">
+              <img src="${svc.image}" alt="${svc.title}" loading="lazy">
+              <span class="service-cat-badge">${svc.category}</span>
+              <span class="service-price-tag">${svc.price}</span>
+            </div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span><i class="bi bi-star-fill text-warning me-1"></i>${svc.rating} (${svc.reviewsCount})</span>
+                <span><i class="bi bi-clock me-1"></i>${svc.duration}</span>
+              </div>
+              <h5>${svc.title}</h5>
+              <p>${svc.shortDesc}</p>
+              <div class="service-actions">
+                <a href="service-details.html?id=${svc.id}" class="btn btn-outline-primary btn-sm flex-fill">Details</a>
+                <a href="contact.html?service=${encodeURIComponent(svc.title)}" class="btn btn-primary btn-sm flex-fill">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  if (filterContainer) {
+    filterContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category;
+      renderServices();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderServices();
+    });
+  }
+
+  renderServices();
+}
+
+/* ---------- Gallery Grid & Lightbox ---------- */
+function initGallerySection() {
+  const grid = document.getElementById("galleryGrid");
+  if (!grid || typeof GALLERY_DATA === "undefined") return;
+
+  grid.innerHTML = GALLERY_DATA.map(
+    (item) => `
+    <div class="col-md-6 col-lg-4">
+      <div class="gallery-item" data-title="${item.title}" data-image="${item.image}">
+        <img src="${item.image}" alt="${item.title}" loading="lazy">
+        <div class="gallery-overlay">
+          <span class="badge bg-primary align-self-start mb-2">${item.category}</span>
+          <h5 class="text-white mb-0">${item.title}</h5>
+        </div>
+      </div>
+    </div>`
+  ).join("");
+
+  const modalEl = document.getElementById("galleryModal");
+  if (!modalEl) return;
+  const modal = new bootstrap.Modal(modalEl);
+  const modalTitle = document.getElementById("galleryModalTitle");
+  const modalImg = document.getElementById("galleryModalImg");
+
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".gallery-item");
+    if (!card) return;
+    modalTitle.textContent = card.dataset.title;
+    modalImg.src = card.dataset.image;
+    modal.show();
+  });
+}
+
+/* ---------- Tips & Guides Grid ---------- */
+function initTipsSection() {
+  const grid = document.getElementById("tipsGrid");
+  if (!grid || typeof TIPS_DATA === "undefined") return;
+
+  grid.innerHTML = TIPS_DATA.map(
+    (tip) => `
+    <div class="col-md-6 col-lg-3">
+      <div class="tip-card">
+        <div class="tip-thumb">
+          <img src="${tip.image}" alt="${tip.title}" loading="lazy">
+          <span class="service-cat-badge">${tip.category}</span>
+        </div>
+        <div class="tip-body">
+          <div class="tip-meta">
+            <span><i class="bi bi-calendar3 me-1"></i>${tip.date}</span>
+            <span><i class="bi bi-clock me-1"></i>${tip.readTime}</span>
+          </div>
+          <h5>${tip.title}</h5>
+          <p>${tip.excerpt}</p>
+          <a href="tip-details.html?id=${tip.id}" class="fw-semibold text-primary mt-2 d-inline-flex align-items-center gap-1">
+            Read Full Tip <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>`
+  ).join("");
+}
+
+/* ---------- Reviews Grid + Add Review Form ---------- */
+function initReviewsSection() {
+  const grid = document.getElementById("reviewsGrid");
+  if (!grid || typeof REVIEWS_DATA === "undefined") return;
+
+  function renderReviews(list) {
+    grid.innerHTML = list
+      .map((rev) => {
+        const initials = rev.name
+          .split(" ")
+          .map((n) => n[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase();
+        const stars = Array.from({ length: 5 }, (_, i) =>
+          i < rev.rating ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>'
+        ).join("");
+        return `
+        <div class="col-md-6 col-lg-3">
+          <div class="review-card d-flex flex-column">
+            <div class="review-stars">${stars}</div>
+            <p class="text-muted flex-grow-1 mb-4">"${rev.comment}"</p>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top">
+              <div class="review-avatar">${initials}</div>
+              <div>
+                <h6 class="mb-0">${rev.name}</h6>
+                <small class="text-muted d-block">${rev.role || "Verified Client"}</small>
+                <small class="text-primary fw-medium">${rev.service}</small>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  renderReviews(REVIEWS_DATA);
+
+  const reviewSelect = document.getElementById("reviewServiceSelect");
+  if (reviewSelect && typeof SERVICES_DATA !== "undefined") {
+    reviewSelect.innerHTML =
+      '<option value="">Select service...</option>' +
+      SERVICES_DATA.map((s) => `<option value="${s.title}">${s.title}</option>`).join("");
+  }
+
+  const addReviewForm = document.getElementById("addReviewForm");
+  const reviewAlert = document.getElementById("reviewAlert");
+  if (addReviewForm) {
+    addReviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(addReviewForm);
+      const newRev = {
+        name: fd.get("name"),
+        role: fd.get("role") || "Verified Customer",
+        service: fd.get("service"),
+        rating: parseInt(fd.get("rating"), 10) || 5,
+        comment: fd.get("comment")
+      };
+      REVIEWS_DATA.unshift(newRev);
+      renderReviews(REVIEWS_DATA);
+      addReviewForm.reset();
+      if (reviewAlert) {
+        reviewAlert.textContent = "Thank you! Your review has been published.";
+        reviewAlert.classList.remove("d-none");
+      }
+    });
+  }
+}
+
+/* ---------- Contact Form (Home & Contact Page) ---------- */
+function initContactForm() {
+  const select = document.getElementById("homeServiceSelect");
+  const form = document.getElementById("homeContactForm");
+  const alertBox = document.getElementById("homeFormAlert");
+
+  if (select && typeof SERVICES_DATA !== "undefined") {
+    select.innerHTML =
+      '<option value="">Choose a service...</option>' +
+      SERVICES_DATA.map((s) => `<option value="${s.title}">${s.title} (${s.price})</option>`).join("") +
+      '<option value="Custom / Multiple Services">Custom / Multiple Services</option>';
+
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get("service");
+    if (preselected) {
+      const match = Array.from(select.options).find(
+        (opt) => opt.value.toLowerCase() === preselected.toLowerCase()
+      );
+      if (match) select.value = match.value;
+    }
+  }
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = fd.get("name");
+      const service = fd.get("service");
+      if (alertBox) {
+        alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Thank you, <strong>${name}</strong>! Your request for <strong>${service}</strong> has been received. Our team will call you within 15 minutes.`;
+        alertBox.classList.remove("d-none");
+      }
+      form.reset();
+    });
+  }
+}
+
+/* ---------- Dynamic Service Details Page ---------- */
+function initServiceDetailsPage() {
+  const titleEl = document.getElementById("sdTitle");
+  if (!titleEl || typeof SERVICES_DATA === "undefined") return;
+
+  const params = new URLSearchParams(window.location.search);
+  const serviceId = params.get("id");
+  const service = SERVICES_DATA.find((s) => s.id === serviceId) || SERVICES_DATA[0];
+
+  document.title = `${service.title} — ProServe Hub`;
+  document.getElementById("sdBreadcrumb").textContent = service.title;
+  document.getElementById("sdCategory").textContent = service.category;
+  titleEl.textContent = service.title;
+  document.getElementById("sdRating").textContent = service.rating;
+  document.getElementById("sdReviewsCount").textContent = service.reviewsCount;
+  document.getElementById("sdDuration").textContent = service.duration;
+  document.getElementById("sdPriceUnit").textContent = service.priceUnit;
+  document.getElementById("sdPrice").textContent = service.price;
+  document.getElementById("sdImage").src = service.image;
+  document.getElementById("sdImage").alt = service.title;
+  document.getElementById("sdFullDesc").textContent = service.fullDesc;
+
+  const includedList = document.getElementById("sdIncludedList");
+  includedList.innerHTML = service.included
+    .map((item) => `<li><i class="bi bi-check-circle-fill text-success mt-1"></i><span>${item}</span></li>`)
+    .join("");
+
+  const packagesGrid = document.getElementById("sdPackagesGrid");
+  packagesGrid.innerHTML = service.packages
+    .map(
+      (pkg) => `
+      <div class="col-md-4">
+        <div class="p-3 border rounded-4 h-100 bg-light">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">${pkg.name}</h6>
+            <span class="badge bg-primary fs-6">${pkg.price}</span>
+          </div>
+          <small class="text-muted">${pkg.desc}</small>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  const faqAccordion = document.getElementById("sdFaqAccordion");
+  faqAccordion.innerHTML = service.faqs
+    .map(
+      (faq, idx) => `
+      <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+        <h2 class="accordion-header">
+          <button class="accordion-button ${idx === 0 ? "" : "collapsed"}" type="button" data-bs-toggle="collapse" data-bs-target="#faq${idx}">
+            ${faq.q}
+          </button>
+        </h2>
+        <div id="faq${idx}" class="accordion-collapse collapse ${idx === 0 ? "show" : ""}" data-bs-parent="#sdFaqAccordion">
+          <div class="accordion-body text-muted">${faq.a}</div>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  // Pre-fill the Service Booking Form on service-details.html
+  const formServiceInput = document.getElementById("sdFormServiceName");
+  const formPkgSelect = document.getElementById("sdFormPackage");
+  const bookingForm = document.getElementById("serviceBookingForm");
+  const formAlert = document.getElementById("sdFormAlert");
+
+  if (formServiceInput) formServiceInput.value = service.title;
+  if (formPkgSelect) {
+    formPkgSelect.innerHTML = service.packages
+      .map((p) => `<option value="${p.name} (${p.price})">${p.name} — ${p.price}</option>`)
+      .join("");
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(bookingForm);
+      const name = fd.get("name");
+      const pkg = fd.get("package");
+      if (formAlert) {
+        formAlert.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Booking confirmed for <strong>${name}</strong>! Service: <strong>${service.title}</strong> (${pkg}). We will call you shortly.`;
+        formAlert.classList.remove("d-none");
+      }
+      bookingForm.reset();
+      if (formServiceInput) formServiceInput.value = service.title;
+    });
+  }
+}
+
+/* ---------- Dynamic Tip Details Page ---------- */
+function initTipDetailsPage() {
+  const titleEl = document.getElementById("tdTitle");
+  if (!titleEl || typeof TIPS_DATA === "undefined") return;
+
+  const params = new URLSearchParams(window.location.search);
+  const tipId = params.get("id");
+  const tip = TIPS_DATA.find((t) => t.id === tipId) || TIPS_DATA[0];
+
+  document.title = `${tip.title} — ProServe Hub`;
+  document.getElementById("tdBreadcrumb").textContent = tip.category;
+  document.getElementById("tdCategory").textContent = tip.category;
+  titleEl.textContent = tip.title;
+  document.getElementById("tdAuthor").textContent = tip.author;
+  document.getElementById("tdDate").textContent = tip.date;
+  document.getElementById("tdReadTime").textContent = tip.readTime;
+  document.getElementById("tdImage").src = tip.image;
+  document.getElementById("tdImage").alt = tip.title;
+
+  document.getElementById("tdContent").innerHTML = tip.content.map((p) => `<p class="mb-3">${p}</p>`).join("");
+  document.getElementById("tdTakeaways").innerHTML = tip.keyTakeaways
+    .map((k) => `<li><i class="bi bi-check-circle-fill text-primary mt-1"></i><span>${k}</span></li>`)
+    .join("");
+
+  if (typeof SERVICES_DATA !== "undefined") {
+    const relService = SERVICES_DATA.find((s) => s.id === tip.relatedServiceId);
+    if (relService) {
+      document.getElementById("tdRelatedServiceTitle").textContent = relService.title;
+      document.getElementById("tdRelatedServiceDesc").textContent = relService.shortDesc;
+      document.getElementById("tdRelatedServiceLink").href = `service-details.html?id=${relService.id}`;
+    }
+  }
+
+  const moreTips = TIPS_DATA.filter((t) => t.id !== tip.id).slice(0, 3);
+  document.getElementById("tdMoreTips").innerHTML = moreTips
+    .map(
+      (m) => `
+      <a href="tip-details.html?id=${m.id}" class="text-decoration-none p-2 rounded-3 bg-white border d-block">
+        <small class="text-primary fw-semibold">${m.category}</small>
+        <h6 class="mb-0 mt-1 text-dark">${m.title}</h6>
+      </a>`
+    )
+    .join("");
+}

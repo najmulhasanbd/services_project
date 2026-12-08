@@ -8,7 +8,7 @@ const SERVICES_DATA = [
     id: "ac-repair-servicing",
     title: "AC Repair & Master Servicing",
     category: "Appliance & HVAC",
-    price: "$49",
+    price: "৳1,200",
     priceUnit: "Starting from",
     duration: "60–90 mins",
     rating: "4.9",
@@ -24,9 +24,9 @@ const SERVICES_DATA = [
       "30-day post-service performance warranty"
     ],
     packages: [
-      { name: "Basic Jet Wash", price: "$49", desc: "Filter & coil cleaning + pressure check" },
-      { name: "Master Service + Gas Top-Up", price: "$89", desc: "Full deep clean + refrigerant refill" },
-      { name: "Annual Care (2 Visits)", price: "$129", desc: "Two scheduled seasonal tune-ups" }
+      { name: "Basic Jet Wash", price: "৳1,200", desc: "Filter & coil cleaning + pressure check" },
+      { name: "Master Service + Gas Top-Up", price: "৳2,800", desc: "Full deep clean + refrigerant refill" },
+      { name: "Annual Care (2 Visits)", price: "৳4,500", desc: "Two scheduled seasonal tune-ups" }
     ],
     faqs: [
       { q: "How often should I service my AC?", a: "Every 4 to 6 months for peak cooling efficiency and clean indoor air." },
@@ -37,7 +37,7 @@ const SERVICES_DATA = [
     id: "home-deep-cleaning",
     title: "Home & Office Deep Cleaning",
     category: "Cleaning",
-    price: "$79",
+    price: "৳2,200",
     priceUnit: "Per session",
     duration: "3–5 hours",
     rating: "4.9",
@@ -53,9 +53,9 @@ const SERVICES_DATA = [
       "100% eco-friendly, pet-safe cleaning agents"
     ],
     packages: [
-      { name: "Studio / 1-Bed Apartment", price: "$79", desc: "2-person team, ~3 hours" },
-      { name: "3-Bed Family Home", price: "$139", desc: "3-person team, ~4.5 hours" },
-      { name: "Commercial Office Suite", price: "$179", desc: "Up to 2,000 sq ft deep sanitization" }
+      { name: "Studio / 1-Bed Apartment", price: "৳2,200", desc: "2-person team, ~3 hours" },
+      { name: "3-Bed Family Home", price: "৳4,200", desc: "3-person team, ~4.5 hours" },
+      { name: "Commercial Office Suite", price: "৳6,500", desc: "Up to 2,000 sq ft deep sanitization" }
     ],
     faqs: [
       { q: "Do I need to supply cleaning materials?", a: "No, our team brings all equipment and eco-friendly supplies." },
@@ -66,7 +66,7 @@ const SERVICES_DATA = [
     id: "electrical-wiring-repair",
     title: "Certified Electrical & Wiring",
     category: "Electrical & Plumbing",
-    price: "$39",
+    price: "৳600",
     priceUnit: "Inspection & fix",
     duration: "45–90 mins",
     rating: "4.8",
@@ -82,9 +82,9 @@ const SERVICES_DATA = [
       "Post-work earthing & safety testing"
     ],
     packages: [
-      { name: "Quick Visit & Minor Fix", price: "$39", desc: "Up to 2 switches/fixtures or fault diagnosis" },
-      { name: "Room Rewiring & Panel Check", price: "$99", desc: "Full safety audit + breaker upgrades" },
-      { name: "Smart Home Switch Setup", price: "$149", desc: "Wi-Fi switches & automation setup" }
+      { name: "Quick Visit & Minor Fix", price: "৳600", desc: "Up to 2 switches/fixtures or fault diagnosis" },
+      { name: "Room Rewiring & Panel Check", price: "৳2,500", desc: "Full safety audit + breaker upgrades" },
+      { name: "Smart Home Switch Setup", price: "৳4,500", desc: "Wi-Fi switches & automation setup" }
     ],
     faqs: [
       { q: "Do you handle emergency power outages?", a: "Yes, we offer same-day priority dispatch for electrical emergencies." },
@@ -95,7 +95,7 @@ const SERVICES_DATA = [
     id: "plumbing-leak-repair",
     title: "Plumbing & Pipe Leak Solutions",
     category: "Electrical & Plumbing",
-    price: "$35",
+    price: "৳500",
     priceUnit: "Starting from",
     duration: "45–120 mins",
     rating: "4.8",
@@ -111,9 +111,9 @@ const SERVICES_DATA = [
       "Clean workspace guarantee after completion"
     ],
     packages: [
-      { name: "Tap / Drain Quick Fix", price: "$35", desc: "Single fixture repair or drain clearing" },
-      { name: "Bathroom Fitting Package", price: "$85", desc: "Complete sanitary & mixer installation" },
-      { name: "Full Home Plumbing Audit", price: "$119", desc: "Pressure test + tank & line check" }
+      { name: "Tap / Drain Quick Fix", price: "৳500", desc: "Single fixture repair or drain clearing" },
+      { name: "Bathroom Fitting Package", price: "৳2,000", desc: "Complete sanitary & mixer installation" },
+      { name: "Full Home Plumbing Audit", price: "৳3,200", desc: "Pressure test + tank & line check" }
     ],
     faqs: [
       { q: "Can you detect hidden wall leaks without breaking tiles?", a: "Yes, we use acoustic & moisture sensors before any targeted repair." }
@@ -123,7 +123,7 @@ const SERVICES_DATA = [
     id: "interior-exterior-painting",
     title: "Interior & Exterior Painting",
     category: "Renovation",
-    price: "$149",
+    price: "৳4,500",
     priceUnit: "Per room",
     duration: "1–3 days",
     rating: "4.9",
@@ -139,9 +139,9 @@ const SERVICES_DATA = [
       "Complete post-paint cleanup"
     ],
     packages: [
-      { name: "Single Accent Wall", price: "$149", desc: "Designer texture or bold solid finish" },
-      { name: "Standard Bedroom Refresh", price: "$249", desc: "Walls + ceiling + primer & 2 coats" },
-      { name: "Full Apartment Makeover", price: "$699", desc: "Complete 2–3 bed interior painting" }
+      { name: "Single Accent Wall", price: "৳4,500", desc: "Designer texture or bold solid finish" },
+      { name: "Standard Bedroom Refresh", price: "৳8,500", desc: "Walls + ceiling + primer & 2 coats" },
+      { name: "Full Apartment Makeover", price: "৳24,000", desc: "Complete 2–3 bed interior painting" }
     ],
     faqs: [
       { q: "Do you use odorless paints?", a: "Yes, we recommend low-VOC, fast-drying paints safe for families." }
@@ -151,7 +151,7 @@ const SERVICES_DATA = [
     id: "it-smart-home-setup",
     title: "IT Support & Smart Home Setup",
     category: "IT & Smart Tech",
-    price: "$45",
+    price: "৳1,000",
     priceUnit: "Per visit",
     duration: "60–120 mins",
     rating: "5.0",
@@ -167,9 +167,9 @@ const SERVICES_DATA = [
       "1-on-1 walkthrough of mobile controls"
     ],
     packages: [
-      { name: "Wi-Fi & Network Tune-Up", price: "$45", desc: "Router setup + dead-zone elimination" },
-      { name: "2-Camera Security Setup", price: "$119", desc: "Mounting, cabling & cloud/NVR setup" },
-      { name: "Smart Office Starter", price: "$199", desc: "Mesh network + printer + 4 CCTV cams" }
+      { name: "Wi-Fi & Network Tune-Up", price: "৳1,000", desc: "Router setup + dead-zone elimination" },
+      { name: "2-Camera Security Setup", price: "৳3,500", desc: "Mounting, cabling & cloud/NVR setup" },
+      { name: "Smart Office Starter", price: "৳6,500", desc: "Mesh network + printer + 4 CCTV cams" }
     ],
     faqs: [
       { q: "Can I view the cameras from my phone anywhere?", a: "Yes, we configure secure remote mobile viewing before leaving." }
@@ -179,7 +179,7 @@ const SERVICES_DATA = [
     id: "appliance-repair-pro",
     title: "Washing Machine & Fridge Repair",
     category: "Appliance & HVAC",
-    price: "$42",
+    price: "৳800",
     priceUnit: "Diagnosis & fix",
     duration: "60 mins",
     rating: "4.8",
@@ -195,8 +195,8 @@ const SERVICES_DATA = [
       "Live test cycle before handover"
     ],
     packages: [
-      { name: "Inspection & Minor Tune-Up", price: "$42", desc: "Full diagnostics + minor adjustment" },
-      { name: "Washer Drum & Pump Service", price: "$75", desc: "Descaling + pump/hose servicing" }
+      { name: "Inspection & Minor Tune-Up", price: "৳800", desc: "Full diagnostics + minor adjustment" },
+      { name: "Washer Drum & Pump Service", price: "৳1,800", desc: "Descaling + pump/hose servicing" }
     ],
     faqs: [
       { q: "What brands do you repair?", a: "LG, Samsung, Whirlpool, Bosch, Walton, Haier, and all major brands." }
@@ -206,7 +206,7 @@ const SERVICES_DATA = [
     id: "pest-control-shield",
     title: "Odorless Pest Control Shield",
     category: "Cleaning",
-    price: "$55",
+    price: "৳1,500",
     priceUnit: "Per treatment",
     duration: "60–90 mins",
     rating: "4.9",
@@ -221,8 +221,8 @@ const SERVICES_DATA = [
       "90-day pest-free service guarantee"
     ],
     packages: [
-      { name: "Kitchen & Bath Shield", price: "$55", desc: "Targeted cockroach & ant control" },
-      { name: "Full Home Complete Shield", price: "$95", desc: "All rooms + balcony + 90-day warranty" }
+      { name: "Kitchen & Bath Shield", price: "৳1,500", desc: "Targeted cockroach & ant control" },
+      { name: "Full Home Complete Shield", price: "৳2,800", desc: "All rooms + balcony + 90-day warranty" }
     ],
     faqs: [
       { q: "Do I need to empty my kitchen cabinets?", a: "For gel treatment, no! You don't even need to leave the house." }
@@ -369,14 +369,14 @@ const REVIEWS_DATA = [
     role: "Homeowner, Gulshan",
     service: "Home & Office Deep Cleaning",
     rating: 5,
-    comment: "Booked their 3-person deep cleaning team before Eid. They arrived right on time, brought eco-friendly gear, and left our kitchen and bathrooms sparkling like new!"
+    comment: "Booked their 3-person deep cleaning team before Eid. They arrived right on time with eco-friendly machines, scrubbed every kitchen cabinet, bathroom tile, and window track, and left our entire apartment sparkling like brand new without any harsh chemical smell!"
   },
   {
     name: "Tanvir Mahmud",
     role: "Operations Lead, TechNova",
     service: "IT Support & Smart Home Setup",
     rating: 5,
-    comment: "Our office Wi-Fi had dead zones in two meeting rooms. Their technician set up a clean mesh network and 4 CCTV cameras in under two hours. Super professional."
+    comment: "Our office Wi-Fi had dead zones in two meeting rooms. Their technician set up a clean mesh network, organized the patch cables neatly, and configured 4 CCTV cameras with mobile viewing in under two hours. Super professional service."
   },
   {
     name: "Nadia Islam",
@@ -391,5 +391,19 @@ const REVIEWS_DATA = [
     service: "Certified Electrical & Wiring",
     rating: 5,
     comment: "We had an urgent breaker trip during peak hours. ProServe dispatched an electrician within 45 minutes and fixed the faulty line safely."
+  },
+  {
+    name: "Sadia Rahman",
+    role: "Apartment Owner, Uttara",
+    service: "Interior & Exterior Painting",
+    rating: 5,
+    comment: "They masked all our furniture properly, used low-odor paint, and finished our 3-bedroom apartment makeover right on schedule."
+  },
+  {
+    name: "Mehedi Hasan",
+    role: "Homeowner, Mirpur",
+    service: "Plumbing & Pipe Leak Solutions",
+    rating: 5,
+    comment: "Found a hidden bathroom pipe leak without breaking unnecessary tiles. Very neat work and fair pricing in Taka."
   }
 ];

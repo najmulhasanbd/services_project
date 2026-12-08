@@ -627,6 +627,31 @@ a {
   font-weight: 700;
 }
 
+.reviewsSwiper .swiper-slide {
+  height: auto;
+}
+
+.reviewsSwiper .swiper-button-next,
+.reviewsSwiper .swiper-button-prev {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.reviewsSwiper .swiper-button-next::after,
+.reviewsSwiper .swiper-button-prev::after {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.reviewsSwiper .swiper-pagination-bullet-active {
+  background: var(--primary);
+}
+
 /* ---------- Contact Section ---------- */
 .contact-info-card {
   background: linear-gradient(145deg, var(--secondary), #1e293b);

@@ -243,39 +243,111 @@ function initTipsSection() {
   ).join("");
 }
 
-/* ---------- Reviews Grid + Add Review Form ---------- */
+/* ---------- Reviews Grid & Swiper Slider + See More Modal + Add Review Form ---------- */
 function initReviewsSection() {
+  if (typeof REVIEWS_DATA === "undefined") return;
+
+  const MAX_PREVIEW_LEN = 120;
+
+  const getInitials = (name) =>
+    name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+
+  const getStarsHtml = (rating) =>
+    Array.from({ length: 5 }, (_, i) =>
+      i < rating ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>'
+    ).join("");
+
+  const buildReviewCard = (rev, index) => {
+    const initials = getInitials(rev.name);
+    const stars = getStarsHtml(rev.rating);
+    const isLong = rev.comment.length > MAX_PREVIEW_LEN;
+    const displayComment = isLong ? `${rev.comment.slice(0, MAX_PREVIEW_LEN).trim()}...` : rev.comment;
+    const seeMoreBtn = isLong
+      ? `<button type="button" class="btn btn-link p-0 text-primary fw-semibold small see-more-review-btn align-self-start mb-3" data-review-index="${index}">See More <i class="bi bi-arrow-up-right-square ms-1"></i></button>`
+      : "";
+
+    return `
+      <div class="review-card d-flex flex-column">
+        <div class="review-stars">${stars}</div>
+        <p class="text-muted ${isLong ? "mb-2" : "flex-grow-1 mb-4"}">"${displayComment}"</p>
+        ${seeMoreBtn}
+        <div class="d-flex align-items-center gap-3 pt-3 border-top mt-auto">
+          <div class="review-avatar">${initials}</div>
+          <div>
+            <h6 class="mb-0">${rev.name}</h6>
+            <small class="text-muted d-block">${rev.role || "Verified Client"}</small>
+            <small class="text-primary fw-medium">${rev.service}</small>
+          </div>
+        </div>
+      </div>`;
+  };
+
+  // See More Review Popup Modal
+  const reviewModalEl = document.getElementById("reviewModal");
+  if (reviewModalEl) {
+    const reviewModal = new bootstrap.Modal(reviewModalEl);
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".see-more-review-btn");
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.reviewIndex, 10);
+      const rev = REVIEWS_DATA[idx];
+      if (!rev) return;
+
+      document.getElementById("reviewModalAvatar").textContent = getInitials(rev.name);
+      document.getElementById("reviewModalName").textContent = rev.name;
+      document.getElementById("reviewModalRole").textContent = rev.role || "Verified Client";
+      document.getElementById("reviewModalStars").innerHTML = getStarsHtml(rev.rating);
+      document.getElementById("reviewModalService").textContent = rev.service;
+      document.getElementById("reviewModalComment").textContent = `"${rev.comment}"`;
+      reviewModal.show();
+    });
+  }
+
+  // Homepage Reviews Swiper Slider
+  const sliderWrapper = document.getElementById("reviewsSliderWrapper");
+  if (sliderWrapper) {
+    sliderWrapper.innerHTML = REVIEWS_DATA.map(
+      (rev, idx) => `<div class="swiper-slide">${buildReviewCard(rev, idx)}</div>`
+    ).join("");
+
+    if (typeof Swiper !== "undefined") {
+      new Swiper(".reviewsSwiper", {
+        loop: true,
+        spaceBetween: 24,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        },
+        pagination: {
+          el: ".reviewsSwiper .swiper-pagination",
+          clickable: true
+        },
+        navigation: {
+          nextEl: ".reviewsSwiper .swiper-button-next",
+          prevEl: ".reviewsSwiper .swiper-button-prev"
+        },
+        breakpoints: {
+          0: { slidesPerView: 1 },
+          768: { slidesPerView: 2 },
+          992: { slidesPerView: 3 }
+        }
+      });
+    }
+  }
+
+  // Reviews Page Grid
   const grid = document.getElementById("reviewsGrid");
-  if (!grid || typeof REVIEWS_DATA === "undefined") return;
+  if (!grid) return;
 
   function renderReviews(list) {
     grid.innerHTML = list
-      .map((rev) => {
-        const initials = rev.name
-          .split(" ")
-          .map((n) => n[0])
-          .join("")
-          .slice(0, 2)
-          .toUpperCase();
-        const stars = Array.from({ length: 5 }, (_, i) =>
-          i < rev.rating ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>'
-        ).join("");
-        return `
-        <div class="col-md-6 col-lg-3">
-          <div class="review-card d-flex flex-column">
-            <div class="review-stars">${stars}</div>
-            <p class="text-muted flex-grow-1 mb-4">"${rev.comment}"</p>
-            <div class="d-flex align-items-center gap-3 pt-3 border-top">
-              <div class="review-avatar">${initials}</div>
-              <div>
-                <h6 class="mb-0">${rev.name}</h6>
-                <small class="text-muted d-block">${rev.role || "Verified Client"}</small>
-                <small class="text-primary fw-medium">${rev.service}</small>
-              </div>
-            </div>
-          </div>
-        </div>`;
-      })
+      .map((rev, idx) => `<div class="col-md-6 col-lg-3">${buildReviewCard(rev, idx)}</div>`)
       .join("");
   }
 

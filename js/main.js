@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
   initServiceDetailsPage();
   initTipDetailsPage();
+  initFooterVideo();
+  initSelect2();
 });
 
 /* ---------- Hero Slider (Swiper.js) ---------- */
@@ -140,12 +142,12 @@ function initServicesSection() {
             <div class="service-thumb">
               <img src="${svc.image}" alt="${svc.title}" loading="lazy">
               <span class="service-cat-badge">${svc.category}</span>
-              <span class="service-price-tag">${svc.price}</span>
+              <span class="service-price-tag">${svc.price} <small class="fw-normal text-muted" style="font-size: 0.72rem;">(Negotiable)</small></span>
             </div>
             <div class="service-body">
               <div class="service-meta">
                 <span><i class="bi bi-star-fill text-warning me-1"></i>${svc.rating} (${svc.reviewsCount})</span>
-                <span><i class="bi bi-clock me-1"></i>${svc.duration}</span>
+                <span class="badge bg-success-subtle text-success"><i class="bi bi-chat-dots me-1"></i>আলোচনা সাপেক্ষে</span>
               </div>
               <h5>${svc.title}</h5>
               <p>${svc.shortDesc}</p>
@@ -160,6 +162,18 @@ function initServicesSection() {
       .join("");
   }
 
+  const scrollServicesIntoView = () => {
+    const stickyBar = document.querySelector(".service-filter-sticky");
+    if (!stickyBar) return;
+    const section = stickyBar.closest("section");
+    if (section && section.getBoundingClientRect().top < 0) {
+      window.scrollTo({
+        top: section.offsetTop - 70,
+        behavior: "smooth"
+      });
+    }
+  };
+
   if (filterContainer) {
     filterContainer.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
@@ -168,6 +182,7 @@ function initServicesSection() {
       btn.classList.add("active");
       activeCategory = btn.dataset.category;
       renderServices();
+      scrollServicesIntoView();
     });
   }
 
@@ -175,6 +190,7 @@ function initServicesSection() {
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value.trim();
       renderServices();
+      scrollServicesIntoView();
     });
   }
 
@@ -376,6 +392,9 @@ function initReviewsSection() {
       REVIEWS_DATA.unshift(newRev);
       renderReviews(REVIEWS_DATA);
       addReviewForm.reset();
+      if (typeof jQuery !== "undefined") {
+        jQuery(addReviewForm).find("select").val("").trigger("change");
+      }
       if (reviewAlert) {
         reviewAlert.textContent = "Thank you! Your review has been published.";
         reviewAlert.classList.remove("d-none");
@@ -417,6 +436,9 @@ function initContactForm() {
         alertBox.classList.remove("d-none");
       }
       form.reset();
+      if (typeof jQuery !== "undefined") {
+        jQuery(form).find("select").val("").trigger("change");
+      }
     });
   }
 }
@@ -489,9 +511,11 @@ function initServiceDetailsPage() {
 
   if (formServiceInput) formServiceInput.value = service.title;
   if (formPkgSelect) {
-    formPkgSelect.innerHTML = service.packages
-      .map((p) => `<option value="${p.name} (${p.price})">${p.name} — ${p.price}</option>`)
-      .join("");
+    formPkgSelect.innerHTML =
+      service.packages
+        .map((p) => `<option value="${p.name} (${p.price})">${p.name} — ${p.price} (Negotiable)</option>`)
+        .join("") +
+      '<option value="Custom / Discuss After Inspection">Custom Quote — Discuss &amp; Finalize (আলোচনা সাপেক্ষে)</option>';
   }
 
   if (bookingForm) {
@@ -506,6 +530,9 @@ function initServiceDetailsPage() {
       }
       bookingForm.reset();
       if (formServiceInput) formServiceInput.value = service.title;
+      if (typeof jQuery !== "undefined") {
+        jQuery(bookingForm).find("select").trigger("change");
+      }
     });
   }
 }
@@ -553,4 +580,62 @@ function initTipDetailsPage() {
       </a>`
     )
     .join("");
+}
+
+/* ---------- Keep Footer Watermark Video Continuously Playing ---------- */
+function initFooterVideo() {
+  const videos = document.querySelectorAll(".footer-bg-video");
+  videos.forEach((video) => {
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const ensurePlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    };
+
+    ensurePlay();
+    video.addEventListener("ended", () => {
+      video.currentTime = 0;
+      ensurePlay();
+    });
+    video.addEventListener("pause", () => {
+      if (!document.hidden) ensurePlay();
+    });
+  });
+}
+
+/* ---------- Initialize Select2 on All Dropdowns ---------- */
+function initSelect2() {
+  if (typeof jQuery === "undefined" || !jQuery.fn.select2) return;
+  jQuery("select.form-select").each(function () {
+    const $el = jQuery(this);
+    if ($el.hasClass("select2-hidden-accessible")) {
+      $el.select2("destroy");
+    }
+    const $parent = $el.parent();
+    if ($parent.css("position") === "static") {
+      $parent.css("position", "relative");
+    }
+    const optionCount = $el.find("option").length;
+    $el.select2({
+      width: "100%",
+      dropdownParent: $parent,
+      minimumResultsForSearch: optionCount > 4 ? 0 : Infinity,
+      placeholder: $el.find("option[value='']").text() || "Select an option"
+    });
+  });
+
+  // Prevent jQuery 3.7 / Select2 immediate close on open
+  jQuery(document)
+    .off("select2:open.fixFocus")
+    .on("select2:open.fixFocus", () => {
+      setTimeout(() => {
+        const searchField = document.querySelector(".select2-container--open .select2-search__field");
+        if (searchField) searchField.focus();
+      }, 10);
+    });
 }

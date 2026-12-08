@@ -87,22 +87,24 @@
   <!-- Services Directory -->
   <section class="section-padding bg-light">
     <div class="container">
-      <div class="row justify-content-center mb-4">
-        <div class="col-md-6">
-          <div class="input-group input-group-lg shadow-sm">
-            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-            <input type="text" id="serviceSearchInput" class="form-control border-start-0" placeholder="Search services (e.g., AC, Cleaning, Plumbing, Wi-Fi...)">
+      <div class="service-filter-sticky">
+        <div class="row justify-content-center mb-3">
+          <div class="col-md-6">
+            <div class="input-group input-group-lg shadow-sm">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="serviceSearchInput" class="form-control border-start-0" placeholder="Search services (e.g., AC, Cleaning, Plumbing, Wi-Fi...)">
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="filter-pills" id="serviceFilterPills">
-        <button class="filter-btn active" data-category="All">All Services</button>
-        <button class="filter-btn" data-category="Appliance & HVAC">Appliance &amp; HVAC</button>
-        <button class="filter-btn" data-category="Cleaning">Cleaning</button>
-        <button class="filter-btn" data-category="Electrical & Plumbing">Electrical &amp; Plumbing</button>
-        <button class="filter-btn" data-category="Renovation">Renovation</button>
-        <button class="filter-btn" data-category="IT & Smart Tech">IT &amp; Smart Tech</button>
+        <div class="filter-pills mb-2" id="serviceFilterPills">
+          <button class="filter-btn active" data-category="All">All Services</button>
+          <button class="filter-btn" data-category="Appliance & HVAC">Appliance &amp; HVAC</button>
+          <button class="filter-btn" data-category="Cleaning">Cleaning</button>
+          <button class="filter-btn" data-category="Electrical & Plumbing">Electrical &amp; Plumbing</button>
+          <button class="filter-btn" data-category="Renovation">Renovation</button>
+          <button class="filter-btn" data-category="IT & Smart Tech">IT &amp; Smart Tech</button>
+        </div>
       </div>
 
       <div class="row g-4" id="servicesGrid"></div>
@@ -111,6 +113,9 @@
 
   <!-- Footer -->
   <footer class="site-footer">
+    <video class="footer-bg-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1400&q=80">
+      <source src="videos/ac-service.webm" type="video/webm">
+    </video>
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">

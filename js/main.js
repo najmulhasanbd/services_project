@@ -197,37 +197,110 @@ function initServicesSection() {
   renderServices();
 }
 
-/* ---------- Gallery Grid & Lightbox ---------- */
+/* ---------- Gallery Grid, Category Filter & Multi-Image Project Lightbox ---------- */
 function initGallerySection() {
   const grid = document.getElementById("galleryGrid");
   if (!grid || typeof GALLERY_DATA === "undefined") return;
 
-  grid.innerHTML = GALLERY_DATA.map(
-    (item) => `
-    <div class="col-md-6 col-lg-4">
-      <div class="gallery-item" data-title="${item.title}" data-image="${item.image}">
-        <img src="${item.image}" alt="${item.title}" loading="lazy">
-        <div class="gallery-overlay">
-          <span class="badge bg-primary align-self-start mb-2">${item.category}</span>
-          <h5 class="text-white mb-0">${item.title}</h5>
-        </div>
-      </div>
-    </div>`
-  ).join("");
+  const filterContainer = document.getElementById("galleryFilterPills");
+  let activeCategory = "All";
+  let currentFiltered = GALLERY_DATA;
+  let currentProject = null;
+  let currentPhotoIdx = 0;
+
+  const renderGallery = () => {
+    currentFiltered = GALLERY_DATA.filter(
+      (item) => activeCategory === "All" || item.category === activeCategory
+    );
+
+    grid.innerHTML = currentFiltered
+      .map((item, idx) => {
+        const photos = item.images && item.images.length ? item.images : [item.image];
+        return `
+        <div class="col-md-6 col-lg-4">
+          <div class="gallery-item" data-idx="${idx}">
+            <img src="${photos[0]}" alt="${item.title}" loading="lazy">
+            <span class="gallery-zoom-btn"><i class="bi bi-arrows-fullscreen"></i></span>
+            <div class="gallery-overlay">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary">${item.category}</span>
+                <span class="badge bg-dark bg-opacity-75"><i class="bi bi-images me-1"></i>${photos.length} Photos</span>
+              </div>
+              <h5 class="text-white mb-1">${item.title}</h5>
+              <small class="text-light opacity-75"><i class="bi bi-geo-alt me-1"></i>${item.location || "Dhaka"}</small>
+            </div>
+          </div>
+        </div>`;
+      })
+      .join("");
+  };
+
+  if (filterContainer) {
+    filterContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterContainer.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category;
+      renderGallery();
+    });
+  }
+
+  renderGallery();
 
   const modalEl = document.getElementById("galleryModal");
   if (!modalEl) return;
   const modal = new bootstrap.Modal(modalEl);
   const modalTitle = document.getElementById("galleryModalTitle");
   const modalImg = document.getElementById("galleryModalImg");
+  const modalCounter = document.getElementById("galleryModalCounter");
+  const modalThumbs = document.getElementById("galleryModalThumbs");
+  const modalSummary = document.getElementById("galleryModalSummary");
+  const modalLocation = document.getElementById("galleryModalLocation");
+  const prevBtn = document.getElementById("galleryPrevBtn");
+  const nextBtn = document.getElementById("galleryNextBtn");
+
+  const renderModalPhoto = (photoIdx) => {
+    if (!currentProject) return;
+    const photos = currentProject.images && currentProject.images.length ? currentProject.images : [currentProject.image];
+    currentPhotoIdx = (photoIdx + photos.length) % photos.length;
+    modalImg.src = photos[currentPhotoIdx];
+    if (modalCounter) modalCounter.textContent = `${currentPhotoIdx + 1} / ${photos.length}`;
+    if (modalThumbs) {
+      modalThumbs.innerHTML = photos
+        .map(
+          (src, i) => `
+          <button type="button" class="gallery-thumb-btn ${i === currentPhotoIdx ? "active" : ""}" data-thumb-idx="${i}">
+            <img src="${src}" alt="Thumbnail ${i + 1}">
+          </button>`
+        )
+        .join("");
+    }
+  };
 
   grid.addEventListener("click", (e) => {
     const card = e.target.closest(".gallery-item");
     if (!card) return;
-    modalTitle.textContent = card.dataset.title;
-    modalImg.src = card.dataset.image;
+    const item = currentFiltered[parseInt(card.dataset.idx, 10) || 0];
+    if (!item) return;
+    currentProject = item;
+    modalTitle.textContent = `${item.title} (${item.category})`;
+    if (modalSummary) modalSummary.textContent = item.summary || "";
+    if (modalLocation) modalLocation.innerHTML = `<i class="bi bi-geo-alt-fill me-1"></i>${item.location || "Dhaka"}`;
+    renderModalPhoto(0);
     modal.show();
   });
+
+  if (modalThumbs) {
+    modalThumbs.addEventListener("click", (e) => {
+      const thumbBtn = e.target.closest(".gallery-thumb-btn");
+      if (!thumbBtn) return;
+      renderModalPhoto(parseInt(thumbBtn.dataset.thumbIdx, 10) || 0);
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => renderModalPhoto(currentPhotoIdx - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => renderModalPhoto(currentPhotoIdx + 1));
 }
 
 /* ---------- Tips & Guides Grid ---------- */

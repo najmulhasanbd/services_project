@@ -327,39 +327,78 @@ const TIPS_DATA = [
 const GALLERY_DATA = [
   {
     id: 1,
-    title: "Commercial HVAC Jet Wash",
+    title: "Split AC Master Servicing & Diagnostics",
     category: "HVAC & Repair",
-    image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80"
+    location: "Gulshan 2, Dhaka",
+    summary: "Complete indoor coil jet-wash, gas pressure calibration, and outdoor condenser cleaning.",
+    image: "images/hero-1.jpg",
+    images: [
+      "images/hero-1.jpg",
+      "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"
+    ]
   },
   {
     id: 2,
     title: "Modern Kitchen Deep Sanitization",
     category: "Cleaning",
-    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+    location: "Banani, Dhaka",
+    summary: "Eco-safe hood degreasing, granite countertop polishing, and cabinet sanitization.",
+    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=80"
+    ]
   },
   {
     id: 3,
     title: "Distribution Panel & Wiring Upgrade",
     category: "Electrical",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+    location: "Dhanmondi, Dhaka",
+    summary: "Replaced old breakers with surge-protected RCCB/MCB units and labeled all circuits.",
+    image: "images/hero-2.jpg",
+    images: [
+      "images/hero-2.jpg",
+      "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80"
+    ]
   },
   {
     id: 4,
-    title: "Living Room Designer Painting",
+    title: "Contemporary Living Room Makeover",
     category: "Renovation",
-    image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80"
+    location: "Uttara, Dhaka",
+    summary: "Dust-free sanding, damp-proof primer, and 2 coats of low-VOC washable matte paint.",
+    image: "images/hero-3.jpg",
+    images: [
+      "images/hero-3.jpg",
+      "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80"
+    ]
   },
   {
     id: 5,
     title: "Smart Security & Mesh Network",
     category: "Smart Tech",
-    image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80"
+    location: "Baridhara, Dhaka",
+    summary: "Dual-band Wi-Fi 6 mesh nodes with 4 HD IP cameras and mobile app remote viewing.",
+    image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80"
+    ]
   },
   {
     id: 6,
-    title: "Bathroom Plumbing & Fixtures",
+    title: "Bathroom Plumbing & Sanitary Fitting",
     category: "Plumbing",
-    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
+    location: "Bashundhara R/A, Dhaka",
+    summary: "Concealed mixer installation, pressure testing, and leak-free drain sealing.",
+    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=80"
+    ]
   }
 ];
 

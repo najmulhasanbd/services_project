@@ -87,6 +87,15 @@
   <!-- Gallery Grid -->
   <section class="section-padding">
     <div class="container">
+      <div class="filter-pills" id="galleryFilterPills">
+        <button class="filter-btn active" data-category="All">All Projects</button>
+        <button class="filter-btn" data-category="HVAC & Repair">HVAC &amp; Repair</button>
+        <button class="filter-btn" data-category="Cleaning">Cleaning</button>
+        <button class="filter-btn" data-category="Electrical">Electrical</button>
+        <button class="filter-btn" data-category="Renovation">Renovation</button>
+        <button class="filter-btn" data-category="Smart Tech">Smart Tech</button>
+        <button class="filter-btn" data-category="Plumbing">Plumbing</button>
+      </div>
       <div class="row g-4" id="galleryGrid"></div>
     </div>
   </section>
@@ -99,8 +108,18 @@
           <h5 class="modal-title text-white" id="galleryModalTitle">Project Preview</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-0 text-center">
-          <img id="galleryModalImg" src="" alt="Gallery Preview" class="img-fluid w-100" style="max-height: 70vh; object-fit: cover;">
+        <div class="modal-body p-0">
+          <div class="position-relative text-center bg-black">
+            <img id="galleryModalImg" src="" alt="Gallery Preview" class="img-fluid w-100" style="max-height: 62vh; object-fit: contain;">
+            <button type="button" class="btn btn-dark bg-opacity-75 rounded-circle position-absolute top-50 start-0 translate-middle-y ms-3" id="galleryPrevBtn" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+            <button type="button" class="btn btn-dark bg-opacity-75 rounded-circle position-absolute top-50 end-0 translate-middle-y me-3" id="galleryNextBtn" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+            <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-3" id="galleryModalCounter">1 / 1</span>
+          </div>
+          <div class="gallery-thumb-strip" id="galleryModalThumbs"></div>
+          <div class="px-4 py-3 border-top border-secondary d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <small class="text-light opacity-75" id="galleryModalSummary"></small>
+            <small class="text-info" id="galleryModalLocation"></small>
+          </div>
         </div>
       </div>
     </div>

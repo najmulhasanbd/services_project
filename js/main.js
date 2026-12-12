@@ -157,13 +157,13 @@ function initLocationPicker() {
             <div>
               <span class="location-modal-kicker"><i class="bi bi-geo-alt-fill me-1"></i> Service coverage</span>
               <h2 class="modal-title" id="serviceLocationTitle">Choose your location</h2>
-              <p class="location-modal-subtitle">See which services are available in your area.</p>
+              <p class="location-modal-subtitle">Select an area to see the services available there.</p>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
             <label for="serviceLocationSelect" class="form-label">Your Dhaka area</label>
-            <select class="form-select" id="serviceLocationSelect" required>
+            <select class="form-select location-picker-native" id="serviceLocationSelect" required>
               <option value="">Select an area</option>
               ${SERVICE_LOCATION_AREAS.map((area) => `<option value="${area}">${area}</option>`).join("")}
             </select>
@@ -210,7 +210,7 @@ function initLocationPicker() {
     const services = getAvailableServicesForLocation(location);
     coverageTitle.textContent = location ? `Services in ${location}` : "Select an area";
     coverageNote.textContent = location
-      ? "All listed services are currently shown as available in this Dhaka area. Confirm exact coverage with our team."
+      ? "These services are currently listed as available in this area. Confirm exact coverage with our team."
       : "Choose an area to view its service list.";
     coverageCount.textContent = services.length ? `${services.length} services` : "";
     coverageCount.classList.toggle("d-none", services.length === 0);
@@ -234,9 +234,11 @@ function initLocationPicker() {
   });
 
   applyButton.addEventListener("click", () => {
-    if (!SERVICE_LOCATION_AREAS.includes(select.value)) return;
+    const services = getAvailableServicesForLocation(select.value);
+    if (!SERVICE_LOCATION_AREAS.includes(select.value) || services.length === 0) return;
     selectedLocation = select.value;
     localStorage.setItem(SERVICE_LOCATION_STORAGE_KEY, selectedLocation);
+    localStorage.removeItem("proserve:selected-service");
     updateTriggerLabel();
     window.dispatchEvent(new CustomEvent("service-location-changed", { detail: { location: selectedLocation } }));
 
@@ -356,9 +358,8 @@ function initServicesSection() {
   grid.before(locationStatus);
 
   function renderServices() {
-    const availableIds = activeLocation
-      ? new Set(getAvailableServicesForLocation(activeLocation).map((service) => service.id))
-      : null;
+    const availableServices = activeLocation ? getAvailableServicesForLocation(activeLocation) : null;
+    const availableIds = availableServices ? new Set(availableServices.map((service) => service.id)) : null;
     const filtered = SERVICES_DATA.filter((svc) => {
       const matchesLocation = !availableIds || availableIds.has(svc.id);
       const matchesCat = activeCategory === "All" || svc.category === activeCategory;
@@ -372,7 +373,7 @@ function initServicesSection() {
     });
 
     locationStatus.textContent = activeLocation
-      ? `${filtered.length} service${filtered.length === 1 ? "" : "s"} available in ${activeLocation}`
+      ? `${availableServices.length} services available in ${activeLocation}`
       : "";
     locationStatus.classList.toggle("d-none", !activeLocation);
 
@@ -1247,7 +1248,7 @@ function initFooterVideo() {
 /* ---------- Initialize Select2 on All Dropdowns ---------- */
 function initSelect2() {
   if (typeof jQuery === "undefined" || !jQuery.fn.select2) return;
-  jQuery("select.form-select").each(function () {
+  jQuery("select.form-select:not(.location-picker-native)").each(function () {
     const $el = jQuery(this);
     if ($el.hasClass("select2-hidden-accessible")) {
       $el.select2("destroy");

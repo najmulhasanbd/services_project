@@ -270,25 +270,90 @@
   <!-- Rent a Car Section -->
   <section id="rent-a-car" class="rent-car-section section-padding">
     <div class="container">
-      <div class="rent-car-promo">
-        <div class="rent-car-content">
-          <span class="rent-car-badge"><i class="bi bi-car-front-fill"></i> Transport · By request</span>
-          <h2>Rent a Car</h2>
-          <p>Planning a trip? Tell us your route and travel schedule to request available car options and a personalized quote.</p>
-          <ul class="rent-car-points">
-            <li><i class="bi bi-check-circle-fill"></i> Share your pickup point and destination</li>
-            <li><i class="bi bi-check-circle-fill"></i> Tell us your preferred travel date and time</li>
-            <li><i class="bi bi-check-circle-fill"></i> Get a quote based on your trip details</li>
-          </ul>
-          <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal">
-            Request a Quote <i class="bi bi-arrow-right ms-2"></i>
-          </button>
+      <div class="text-center mb-5">
+        <span class="section-badge"><i class="bi bi-car-front-fill"></i> Transport · By request</span>
+        <h2 class="section-title">Rent a Car</h2>
+        <p class="section-subtitle">Choose a rental package for your Dhaka trip or outstation journey.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-xl-3">
+          <article class="rent-package-card">
+            <div class="rent-package-image">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Sedan rental for a short Dhaka trip" loading="lazy">
+              <span class="rent-package-type">Sedan</span>
+              <span class="rent-package-limit">4h · 40 km</span>
+              <div class="rent-package-includes"><span><i class="bi bi-people"></i> 4 Seats</span><span><i class="bi bi-briefcase"></i> 2 Bags</span><span>Dual AC</span></div>
+            </div>
+            <div class="rent-package-body">
+              <h3>Sedan Inside Dhaka (4 Hours / 40 km)</h3>
+              <p>Comfortable 4-seater sedan (Axio/Allion/Premio) for short city trips.</p>
+              <div class="rent-package-extras"><span>Extra km: ৳25/km</span><span>Extra hr: ৳300/hr</span></div>
+              <div class="rent-package-footer">
+                <div><small>Package fare</small><strong>৳2,500</strong></div>
+                <button type="button" class="btn btn-primary rent-package-book" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal" data-rent-car-booking data-rent-package="Sedan Inside Dhaka (4 Hours / 40 km)" data-rent-price="৳2,500">Book rental</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="rent-car-visual">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Car available for rental" loading="lazy">
-          <div class="rent-car-visual-badge"><i class="bi bi-chat-dots-fill"></i><span>Custom trip quote</span></div>
+        <div class="col-sm-6 col-xl-3">
+          <article class="rent-package-card">
+            <div class="rent-package-image">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Sedan rental for a full-day Dhaka trip" loading="lazy">
+              <span class="rent-package-type">Sedan</span>
+              <span class="rent-package-limit">8h · 80 km</span>
+              <div class="rent-package-includes"><span><i class="bi bi-people"></i> 4 Seats</span><span><i class="bi bi-briefcase"></i> 2 Bags</span><span>Dual AC</span></div>
+            </div>
+            <div class="rent-package-body">
+              <h3>Sedan Inside Dhaka Full Day (8 Hours / 80 km)</h3>
+              <p>Full-day premium AC sedan rental inside Dhaka for a relaxed day out.</p>
+              <div class="rent-package-extras"><span>Extra km: ৳25/km</span><span>Extra hr: ৳300/hr</span></div>
+              <div class="rent-package-footer">
+                <div><small>Package fare</small><strong>৳4,500</strong></div>
+                <button type="button" class="btn btn-primary rent-package-book" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal" data-rent-car-booking data-rent-package="Sedan Inside Dhaka Full Day (8 Hours / 80 km)" data-rent-price="৳4,500">Book rental</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <article class="rent-package-card">
+            <div class="rent-package-image">
+              <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Microbus for a group trip" loading="lazy">
+              <span class="rent-package-type">Microbus</span>
+              <span class="rent-package-limit">10h · 80 km</span>
+              <div class="rent-package-includes"><span><i class="bi bi-people"></i> 7 Seats</span><span><i class="bi bi-briefcase"></i> 4 Bags</span><span>Dual AC</span></div>
+            </div>
+            <div class="rent-package-body">
+              <h3>Microbus (Noah/Hiace) Dhaka Full Day (10 Hours / 80 km)</h3>
+              <p>Spacious 7-seater microbus for family outings and group trips.</p>
+              <div class="rent-package-extras"><span>Extra km: ৳35/km</span><span>Extra hr: ৳400/hr</span></div>
+              <div class="rent-package-footer">
+                <div><small>Package fare</small><strong>৳6,500</strong></div>
+                <button type="button" class="btn btn-primary rent-package-book" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal" data-rent-car-booking data-rent-package="Microbus (Noah/Hiace) Dhaka Full Day (10 Hours / 80 km)" data-rent-price="৳6,500">Book rental</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <article class="rent-package-card">
+            <div class="rent-package-image">
+              <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Sedan for an outstation round trip" loading="lazy">
+              <span class="rent-package-type">Sedan</span>
+              <span class="rent-package-limit">24h · 200 km</span>
+              <div class="rent-package-includes"><span><i class="bi bi-people"></i> 4 Seats</span><span><i class="bi bi-briefcase"></i> 3 Bags</span><span>Chilled AC</span></div>
+            </div>
+            <div class="rent-package-body">
+              <h3>Outstation Round Trip (Dhaka to Any District)</h3>
+              <p>Inter-district round trip with a professional chauffeur and luggage space.</p>
+              <div class="rent-package-extras"><span>Extra km: ৳28/km</span><span>Extra hr: ৳300/hr</span></div>
+              <div class="rent-package-footer">
+                <div><small>Package fare</small><strong>৳8,500</strong></div>
+                <button type="button" class="btn btn-primary rent-package-book" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal" data-rent-car-booking data-rent-package="Outstation Round Trip (Dhaka to Any District)" data-rent-price="৳8,500">Book rental</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
+      <p class="rent-package-disclaimer">Package fares shown are indicative. Final fare and vehicle availability are confirmed by our coordinator.</p>
     </div>
   </section>
 
@@ -527,11 +592,11 @@
               <div class="rent-car-summary-icon"><i class="bi bi-car-front-fill"></i></div>
               <div class="rent-car-summary-service">
                 <small>Selected service / package</small>
-                <strong>Rent a Car · Custom trip quote</strong>
+                <strong id="rentCarSelectedPackage">Rent a Car · Select a package</strong>
               </div>
               <div class="rent-car-summary-fare">
                 <small>Fare / starting price</small>
-                <strong>Quote on request</strong>
+                <strong id="rentCarSelectedPrice">Quote on request</strong>
               </div>
             </div>
 

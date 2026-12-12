@@ -624,117 +624,196 @@ a {
   border-top: 1px solid var(--border-color);
 }
 
-/* ---------- Homepage Rent-a-Car Feature ---------- */
+/* ---------- Homepage Rent-a-Car Packages ---------- */
 .rent-car-section {
-  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+  background: linear-gradient(180deg, #f1f8f5 0%, #fbfcfb 100%);
 }
 
-.rent-car-promo {
-  min-height: 390px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  overflow: hidden;
-  border-radius: 26px;
-  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
-  box-shadow: var(--shadow-lg);
+.rent-car-section .section-badge {
+  border: 1px solid #d5eee1;
+  background: #e7f6ed;
+  color: #08734f;
 }
 
-.rent-car-content {
-  align-self: center;
-  padding: 48px clamp(28px, 5vw, 64px);
-  color: #fff;
+.rent-car-section .section-title {
+  color: #12392e;
 }
 
-.rent-car-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
-  margin-bottom: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #bfdbfe;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.rent-car-content h2 {
-  color: #fff;
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
-  margin-bottom: 12px;
-}
-
-.rent-car-content > p {
-  max-width: 520px;
-  color: #cbd5e1;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.rent-car-points {
-  display: grid;
-  gap: 10px;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 26px;
-  color: #e2e8f0;
-  font-size: 0.9rem;
-}
-
-.rent-car-points li {
+.rent-package-card {
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e0ebe5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(20, 66, 49, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.rent-car-points i {
-  color: #34d399;
-  margin-top: 3px;
+.rent-package-card:hover {
+  transform: translateY(-5px);
+  border-color: #b7dfc8;
+  box-shadow: 0 16px 34px rgba(20, 66, 49, 0.13);
 }
 
-.rent-car-visual {
-  min-height: 390px;
+.rent-package-image {
   position: relative;
+  height: 185px;
+  overflow: hidden;
+  background: #dce5e8;
 }
 
-.rent-car-visual::after {
-  content: "";
+.rent-package-image::after {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0.38), transparent 55%);
-  pointer-events: none;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+  content: "";
 }
 
-.rent-car-visual img {
+.rent-package-image img {
   width: 100%;
   height: 100%;
-  position: absolute;
-  inset: 0;
   object-fit: cover;
 }
 
-.rent-car-visual-badge {
+.rent-package-type,
+.rent-package-limit {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.78);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 700;
-  backdrop-filter: blur(10px);
+  top: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-.rent-car-visual-badge i {
-  color: #93c5fd;
-  font-size: 1.1rem;
+.rent-package-type {
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #116447;
+  font-weight: 700;
+}
+
+.rent-package-limit {
+  right: 12px;
+  background: rgba(10, 89, 64, 0.92);
+  color: #fff;
+  font-weight: 650;
+}
+
+.rent-package-includes {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 11px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: #fff;
+  font-size: 0.68rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.rent-package-includes span {
+  white-space: nowrap;
+}
+
+.rent-package-includes i {
+  margin-right: 3px;
+}
+
+.rent-package-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px 17px 0;
+}
+
+.rent-package-body h3 {
+  display: -webkit-box;
+  min-height: 2.65em;
+  overflow: hidden;
+  margin: 0 0 6px;
+  color: #173a30;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.33;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rent-package-body > p {
+  display: -webkit-box;
+  min-height: 3em;
+  overflow: hidden;
+  margin: 0 0 10px;
+  color: #6b7785;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rent-package-extras {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid #edf0f2;
+  color: #728092;
+  font-size: 0.67rem;
+}
+
+.rent-package-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin: auto -17px 0;
+  padding: 12px 17px 15px;
+  border-top: 1px solid #e3f0e8;
+  background: #f2faf5;
+}
+
+.rent-package-footer > div {
+  display: grid;
+  gap: 2px;
+}
+
+.rent-package-footer small {
+  color: #738092;
+  font-size: 0.67rem;
+}
+
+.rent-package-footer strong {
+  color: #123d2e;
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.rent-package-book {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #08734f;
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.rent-package-book:hover,
+.rent-package-book:focus {
+  background: #065c3e;
+}
+
+.rent-package-disclaimer {
+  margin: 18px 0 0;
+  color: #748092;
+  font-size: 0.76rem;
+  text-align: center;
 }
 
 .rent-car-modal-dialog {
@@ -870,20 +949,6 @@ a {
 
 .rent-car-modal-alert {
   font-size: 0.86rem;
-}
-
-@media (max-width: 767.98px) {
-  .rent-car-promo {
-    grid-template-columns: 1fr;
-  }
-
-  .rent-car-content {
-    padding: 36px 26px;
-  }
-
-  .rent-car-visual {
-    min-height: 240px;
-  }
 }
 
 @media (max-width: 575.98px) {

@@ -625,7 +625,10 @@ function initRentCarBookingModal() {
   const nameInput = document.getElementById("rentCarName");
   const dateInput = document.getElementById("rentCarDate");
   const alertBox = document.getElementById("rentCarBookingAlert");
-  if (!modal || !form || !nameInput || !dateInput || !alertBox) return;
+  const selectedPackage = document.getElementById("rentCarSelectedPackage");
+  const selectedPrice = document.getElementById("rentCarSelectedPrice");
+  const packageButtons = document.querySelectorAll("[data-rent-car-booking]");
+  if (!modal || !form || !nameInput || !dateInput || !alertBox || !selectedPackage || !selectedPrice) return;
 
   const now = new Date();
   dateInput.min = [
@@ -634,11 +637,20 @@ function initRentCarBookingModal() {
     String(now.getDate()).padStart(2, "0")
   ].join("-");
 
+  packageButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedPackage.textContent = button.dataset.rentPackage;
+      selectedPrice.textContent = button.dataset.rentPrice;
+    });
+  });
+
   modal.addEventListener("shown.bs.modal", () => nameInput.focus());
   modal.addEventListener("hidden.bs.modal", () => {
     form.reset();
     alertBox.textContent = "";
     alertBox.classList.add("d-none");
+    selectedPackage.textContent = "Rent a Car · Select a package";
+    selectedPrice.textContent = "Quote on request";
   });
 
   form.addEventListener("submit", (event) => {
@@ -649,7 +661,7 @@ function initRentCarBookingModal() {
     const time = String(formData.get("timeslot") || "");
     const zone = String(formData.get("zone") || "");
 
-    alertBox.textContent = `Thanks, ${name}. Your Rent a Car request for ${date} (${time}) in ${zone} is ready. Our coordinator will confirm vehicle availability and the final fare.`;
+    alertBox.textContent = `Thanks, ${name}. Your ${selectedPackage.textContent} request (${selectedPrice.textContent}) for ${date} (${time}) in ${zone} is ready. Our coordinator will confirm vehicle availability and the final fare.`;
     alertBox.classList.remove("d-none");
   });
 }

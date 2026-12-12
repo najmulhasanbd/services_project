@@ -585,6 +585,13 @@ function initContactForm() {
     const params = new URLSearchParams(window.location.search);
     const preselected = params.get("service");
     if (preselected) {
+      if (preselected.trim().toLowerCase() === "rent a car") {
+        const rentACarOption = document.createElement("option");
+        rentACarOption.value = "Rent a Car";
+        rentACarOption.textContent = "Rent a Car (Request a quote)";
+        select.insertBefore(rentACarOption, select.lastElementChild);
+      }
+
       const match = Array.from(select.options).find(
         (opt) => opt.value.toLowerCase() === preselected.toLowerCase()
       );

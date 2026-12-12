@@ -6,6 +6,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbarScroll();
+  initFloatingActions();
+  initMobileAppSection();
   initHeroSwiper();
   initOdometerStats();
   initServicesSection();
@@ -99,6 +101,98 @@ function initNavbarScroll() {
   if (!navbar) return;
   window.addEventListener("scroll", () => {
     navbar.classList.toggle("scrolled", window.scrollY > 30);
+  });
+}
+
+/* ---------- Mobile App Download Section ---------- */
+function initMobileAppSection() {
+  const footer = document.querySelector(".site-footer");
+  if (!footer) return;
+
+  const section = document.createElement("section");
+  section.className = "mobile-app-section";
+  section.innerHTML = `
+    <div class="container">
+      <div class="mobile-app-card">
+        <div class="mobile-app-content">
+          <span class="mobile-app-badge"><i class="bi bi-phone me-2"></i>Mobile App</span>
+          <h2>সব সেবা আপনার হাতের মুঠোয়</h2>
+          <p>সেবার সময় বেছে নিন, বুকিং ট্র্যাক করুন এবং বিশেষ অফার উপভোগ করুন এক ক্লিকেই।</p>
+          <div class="mobile-app-buttons">
+            <a class="store-button" href="https://play.google.com/store" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+              <i class="bi bi-google-play"></i>
+              <span><small>GET IT ON</small><strong>Google Play</strong></span>
+            </a>
+            <a class="store-button" href="https://www.apple.com/app-store/" target="_blank" rel="noopener" aria-label="Download on the App Store">
+              <i class="bi bi-apple"></i>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+          </div>
+        </div>
+        <div class="mobile-app-visual" aria-hidden="true">
+          <div class="phone-frame">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-brand">
+                <span class="phone-brand-icon"><i class="bi bi-tools"></i></span>
+                <strong>ProServe<span>Hub</span></strong>
+              </div>
+              <div class="phone-service-card">
+                <div class="phone-service-icon"><i class="bi bi-snow"></i></div>
+                <div><strong>AC Service</strong><small>Starts at ৳499</small></div>
+              </div>
+              <div class="phone-service-card">
+                <div class="phone-service-icon cleaning"><i class="bi bi-stars"></i></div>
+                <div><strong>Deep Cleaning</strong><small>Starts at ৳799</small></div>
+              </div>
+              <div class="phone-service-card">
+                <div class="phone-service-icon plumbing"><i class="bi bi-droplet"></i></div>
+                <div><strong>Plumbing</strong><small>Starts at ৳399</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  footer.before(section);
+}
+
+/* ---------- Floating WhatsApp & Back-to-Top Buttons ---------- */
+function initFloatingActions() {
+  const actions = document.createElement("div");
+  actions.className = "floating-actions";
+  actions.innerHTML = `
+    <a class="floating-whatsapp"
+       href="https://wa.me/8801611068144"
+       target="_blank"
+       rel="noopener"
+       aria-label="Chat on WhatsApp"
+       title="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+      <span>Chat on WhatsApp</span>
+    </a>
+  `;
+
+  const scrollTop = document.createElement("button");
+  scrollTop.type = "button";
+  scrollTop.className = "floating-scroll-top";
+  scrollTop.setAttribute("aria-label", "Scroll to top");
+  scrollTop.setAttribute("title", "Scroll to top");
+  scrollTop.innerHTML = '<i class="bi bi-arrow-up"></i>';
+
+  document.body.append(actions, scrollTop);
+
+  const toggleScrollTop = () => {
+    scrollTop.classList.toggle("show", window.scrollY > 300);
+  };
+
+  window.addEventListener("scroll", toggleScrollTop, { passive: true });
+  toggleScrollTop();
+
+  scrollTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
 
@@ -546,14 +640,15 @@ function initServiceDetailsPage() {
   const packagesGrid = document.getElementById("sdPackagesGrid");
   packagesGrid.innerHTML = service.packages
     .map(
-      (pkg) => `
+      (pkg, idx) => `
       <div class="col-md-4">
-        <div class="p-3 border rounded-4 h-100 bg-light">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="mb-0">${pkg.name}</h6>
-            <span class="badge bg-primary fs-6">${pkg.price}</span>
-          </div>
-          <small class="text-muted">${pkg.desc}</small>
+        <div class="service-package-card" data-package-index="${idx}">
+          <h6>${pkg.name}</h6>
+          <strong>${pkg.price}</strong>
+          <small>${pkg.desc}</small>
+          <button type="button" class="package-add-button" data-package-add="${idx}" aria-pressed="false" aria-label="Add ${pkg.name} to booking">
+            <i class="bi bi-plus-lg"></i> Add
+          </button>
         </div>
       </div>`
     )
@@ -578,34 +673,284 @@ function initServiceDetailsPage() {
 
   // Pre-fill the Service Booking Form on service-details.html
   const formServiceInput = document.getElementById("sdFormServiceName");
-  const formPkgSelect = document.getElementById("sdFormPackage");
+  const formPkgInput = document.getElementById("sdFormPackage");
+  const packageError = document.getElementById("sdPackageError");
+  const selectedPackagesPanel = document.getElementById("sdSelectedPackages");
+  const selectedPackageList = document.getElementById("sdSelectedPackageList");
   const bookingForm = document.getElementById("serviceBookingForm");
   const formAlert = document.getElementById("sdFormAlert");
 
   if (formServiceInput) formServiceInput.value = service.title;
-  if (formPkgSelect) {
-    formPkgSelect.innerHTML =
-      service.packages
-        .map((p) => `<option value="${p.name} (${p.price})">${p.name} — ${p.price} (Negotiable)</option>`)
-        .join("") +
-      '<option value="Custom / Discuss After Inspection">Custom Quote — Discuss &amp; Finalize (আলোচনা সাপেক্ষে)</option>';
+
+  const estimate = document.getElementById("sdEstimatedPrice");
+  const serviceCatalog = document.getElementById("sdServiceCatalog");
+  const addedServicesPanel = document.getElementById("sdAddedServices");
+  const addedServiceList = document.getElementById("sdAddedServiceList");
+  const addedServicesInput = document.getElementById("sdAddedServicesInput");
+  const addedServiceIds = new Set();
+  const selectedPackageIndexes = new Set();
+  const parsePrice = (price) => Number(String(price || "").replace(/[^\d.]/g, "")) || 0;
+  const formatPrice = (amount) => `৳${amount.toLocaleString("en-US")}`;
+
+  const updateEstimate = () => {
+    if (!estimate) return;
+    const packageTotal = service.packages
+      .filter((_, index) => selectedPackageIndexes.has(index))
+      .reduce((total, pkg) => total + parsePrice(pkg.price), 0);
+    const additionalTotal = SERVICES_DATA
+      .filter((item) => addedServiceIds.has(item.id))
+      .reduce((total, item) => total + parsePrice(item.price), 0);
+    const total = packageTotal + additionalTotal;
+    estimate.textContent = total > 0 ? formatPrice(total) : "Add a package";
+  };
+
+  const renderSelectedPackages = () => {
+    const selectedPackages = service.packages
+      .map((pkg, index) => ({ pkg, index }))
+      .filter(({ index }) => selectedPackageIndexes.has(index));
+
+    if (selectedPackagesPanel) {
+      selectedPackagesPanel.classList.toggle("d-none", selectedPackages.length === 0);
+    }
+    if (selectedPackageList) {
+      selectedPackageList.innerHTML = selectedPackages
+        .map(({ pkg }) => `<li><span>${pkg.name}</span><strong>${pkg.price}</strong></li>`)
+        .join("");
+    }
+    if (formPkgInput) {
+      formPkgInput.value = selectedPackages.map(({ pkg }) => `${pkg.name} (${pkg.price})`).join(", ");
+    }
+  };
+
+  const renderPackages = () => {
+    packagesGrid.querySelectorAll(".service-package-card").forEach((card) => {
+      const index = Number(card.dataset.packageIndex);
+      const selected = selectedPackageIndexes.has(index);
+      card.classList.toggle("selected", selected);
+      const button = card.querySelector(".package-add-button");
+      if (!button) return;
+      button.classList.toggle("added", selected);
+      button.setAttribute("aria-pressed", String(selected));
+      button.setAttribute("aria-label", `${selected ? "Remove" : "Add"} ${service.packages[index].name} ${selected ? "from" : "to"} booking`);
+      button.innerHTML = `<i class="bi ${selected ? "bi-check2" : "bi-plus-lg"}"></i> ${selected ? "Added" : "Add"}`;
+    });
+  };
+
+  const togglePackage = (index) => {
+    if (selectedPackageIndexes.has(index)) {
+      selectedPackageIndexes.delete(index);
+    } else {
+      selectedPackageIndexes.add(index);
+    }
+    if (packageError) packageError.textContent = "";
+    renderPackages();
+    renderSelectedPackages();
+    updateEstimate();
+  };
+
+  packagesGrid.querySelectorAll(".package-add-button").forEach((button) => {
+    button.addEventListener("click", () => togglePackage(Number(button.dataset.packageAdd)));
+  });
+
+  const renderServiceCatalog = () => {
+    if (!serviceCatalog) return;
+    const additionalServices = SERVICES_DATA.filter((item) => item.id !== service.id);
+
+    serviceCatalog.innerHTML = additionalServices.map((item, index) => {
+      const isAdded = addedServiceIds.has(item.id);
+      const detailsId = `sdServiceDetails${index}`;
+      return `
+        <div class="service-catalog-row ${isAdded ? "selected" : ""}" data-service-id="${item.id}">
+          <div class="service-catalog-main">
+            <button type="button" class="service-catalog-toggle" aria-expanded="false" aria-controls="${detailsId}">
+              <i class="bi bi-chevron-down service-catalog-chevron"></i>
+              <span class="service-catalog-copy">
+                <strong>${item.title}</strong>
+                <small>Starting from ${item.price} <span>· ${item.category}</span></small>
+              </span>
+            </button>
+            <button type="button" class="service-catalog-add ${isAdded ? "added" : ""}" data-service-add="${item.id}" aria-pressed="${isAdded}" aria-label="${isAdded ? "Remove" : "Add"} ${item.title} ${isAdded ? "from" : "to"} booking">
+              <i class="bi ${isAdded ? "bi-check2" : "bi-plus-lg"}"></i>
+              <span>${isAdded ? "Added" : "Add"}</span>
+            </button>
+          </div>
+          <div class="service-catalog-details" id="${detailsId}" hidden>
+            <p>${item.shortDesc}</p>
+            <a href="service-details.html?id=${encodeURIComponent(item.id)}">View service details <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+        </div>`;
+    }).join("");
+
+    serviceCatalog.querySelectorAll(".service-catalog-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const details = document.getElementById(toggle.getAttribute("aria-controls"));
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        if (details) details.hidden = expanded;
+      });
+    });
+
+    serviceCatalog.querySelectorAll("[data-service-add]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const serviceId = button.dataset.serviceAdd;
+        if (addedServiceIds.has(serviceId)) {
+          addedServiceIds.delete(serviceId);
+        } else {
+          addedServiceIds.add(serviceId);
+        }
+        renderServiceCatalog();
+        renderAddedServices();
+        updateEstimate();
+      });
+    });
+  };
+
+  const renderAddedServices = () => {
+    if (!addedServiceList || !addedServicesPanel) return;
+    const selectedServices = SERVICES_DATA.filter((item) => addedServiceIds.has(item.id));
+    addedServicesPanel.classList.toggle("d-none", selectedServices.length === 0);
+    addedServiceList.innerHTML = selectedServices
+      .map((item) => `<li><span>${item.title}</span><strong>+ ${item.price}</strong></li>`)
+      .join("");
+    if (addedServicesInput) {
+      addedServicesInput.value = selectedServices.map((item) => item.title).join(", ");
+    }
+  };
+
+  renderServiceCatalog();
+  updateEstimate();
+
+  const scheduleDisplay = document.getElementById("sdScheduleDisplay");
+  const scheduleDate = document.getElementById("sdScheduleDate");
+  const scheduleTime = document.getElementById("sdScheduleTime");
+  const scheduleDateInput = document.getElementById("sdScheduleDateInput");
+  const scheduleSlots = document.getElementById("sdScheduleSlots");
+  const scheduleError = document.getElementById("sdScheduleError");
+  const scheduleModalEl = document.getElementById("schedulePickerModal");
+  const scheduleConfirm = document.getElementById("sdScheduleConfirm");
+  const scheduleModal = scheduleModalEl && typeof bootstrap !== "undefined"
+    ? bootstrap.Modal.getOrCreateInstance(scheduleModalEl)
+    : null;
+
+  if (scheduleDateInput && scheduleSlots && scheduleDisplay && scheduleDate && scheduleTime && scheduleModal) {
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
+    ].join("-");
+    scheduleDateInput.min = today;
+
+    const slotButtons = Array.from(scheduleSlots.querySelectorAll(".schedule-slot"));
+    let selectedSlot = scheduleTime.value;
+
+    scheduleDisplay.addEventListener("click", () => scheduleModal.show());
+    scheduleDisplay.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        scheduleModal.show();
+      }
+    });
+
+    const updateSchedulePicker = () => {
+      const hasDate = Boolean(scheduleDateInput.value);
+      slotButtons.forEach((button) => {
+        button.disabled = !hasDate;
+        button.classList.toggle("selected", button.dataset.slot === selectedSlot);
+      });
+      if (scheduleConfirm) scheduleConfirm.disabled = !hasDate || !selectedSlot;
+      if (scheduleError) scheduleError.textContent = "";
+    };
+
+    scheduleDateInput.addEventListener("change", () => {
+      if (scheduleDateInput.value !== scheduleDate.value) selectedSlot = "";
+      updateSchedulePicker();
+    });
+
+    slotButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedSlot = button.dataset.slot;
+        updateSchedulePicker();
+      });
+    });
+
+    scheduleModalEl.addEventListener("show.bs.modal", () => {
+      scheduleDateInput.value = scheduleDate.value;
+      selectedSlot = scheduleTime.value;
+      updateSchedulePicker();
+    });
+
+    if (scheduleConfirm) {
+      scheduleConfirm.addEventListener("click", () => {
+        if (!scheduleDateInput.value || !scheduleDateInput.checkValidity() || !selectedSlot) {
+          if (scheduleError) {
+            scheduleError.textContent = !scheduleDateInput.value || !scheduleDateInput.checkValidity()
+              ? "Please choose a valid date."
+              : "Please select a time slot.";
+          }
+          return;
+        }
+
+        scheduleDate.value = scheduleDateInput.value;
+        scheduleTime.value = selectedSlot;
+        const chosenDate = new Date(`${scheduleDate.value}T12:00:00`);
+        scheduleDisplay.value = `${chosenDate.toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        })} · ${selectedSlot}`;
+        scheduleDisplay.setCustomValidity("");
+        scheduleModal.hide();
+      });
+    }
+
+    if (scheduleDate.value && scheduleTime.value) {
+      const chosenDate = new Date(`${scheduleDate.value}T12:00:00`);
+      scheduleDisplay.value = `${chosenDate.toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      })} · ${scheduleTime.value}`;
+    }
   }
 
   if (bookingForm) {
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (selectedPackageIndexes.size === 0) {
+        if (packageError) packageError.textContent = "Please add at least one package to your booking.";
+        packagesGrid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
       const fd = new FormData(bookingForm);
       const name = fd.get("name");
       const pkg = fd.get("package");
+      const selectedSchedule = document.getElementById("sdScheduleDisplay");
+      const schedule = selectedSchedule && selectedSchedule.value
+        ? selectedSchedule.value
+        : [fd.get("date"), fd.get("timeslot")].filter(Boolean).join(" · ");
+      const addons = fd.get("addons");
       if (formAlert) {
-        formAlert.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Booking confirmed for <strong>${name}</strong>! Service: <strong>${service.title}</strong> (${pkg}). We will call you shortly.`;
+        formAlert.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Booking request received for <strong>${name}</strong>! Service: <strong>${service.title}</strong> (${pkg})${addons ? `. Additional services: <strong>${addons}</strong>` : ""}${schedule ? ` on <strong>${schedule}</strong>` : ""}. We will call you shortly.`;
         formAlert.classList.remove("d-none");
       }
       bookingForm.reset();
+      selectedPackageIndexes.clear();
+      renderPackages();
+      renderSelectedPackages();
+      addedServiceIds.clear();
+      renderServiceCatalog();
+      renderAddedServices();
+      if (packageError) packageError.textContent = "";
       if (formServiceInput) formServiceInput.value = service.title;
-      if (typeof jQuery !== "undefined") {
-        jQuery(bookingForm).find("select").trigger("change");
-      }
+      const scheduleDisplay = document.getElementById("sdScheduleDisplay");
+      const scheduleDate = document.getElementById("sdScheduleDate");
+      const scheduleTime = document.getElementById("sdScheduleTime");
+      if (scheduleDisplay) scheduleDisplay.value = "";
+      if (scheduleDate) scheduleDate.value = "";
+      if (scheduleTime) scheduleTime.value = "";
+      updateEstimate();
     });
   }
 }

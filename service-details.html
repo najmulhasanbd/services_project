@@ -71,100 +71,211 @@
     </div>
   </nav>
 
-  <!-- Page Banner -->
-  <section class="page-banner">
+  <!-- Modern Service Hero -->
+  <section class="service-detail-hero">
     <div class="container">
       <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-2">
+        <ol class="breadcrumb mb-3">
           <li class="breadcrumb-item"><a href="index.html">Home</a></li>
           <li class="breadcrumb-item"><a href="services.html">Services</a></li>
           <li class="breadcrumb-item active" id="sdBreadcrumb">Service Details</li>
         </ol>
       </nav>
-      <span class="badge bg-primary mb-2" id="sdCategory">Category</span>
-      <h1 class="display-5 mb-2" id="sdTitle">Loading Service...</h1>
-      <div class="d-flex flex-wrap gap-4 text-light opacity-75">
-        <span><i class="bi bi-star-fill text-warning me-1"></i> <strong id="sdRating">4.9</strong> (<span id="sdReviewsCount">0</span> reviews)</span>
-        <span><i class="bi bi-clock me-1"></i> Duration: <strong id="sdDuration">-</strong></span>
-        <span><i class="bi bi-tag-fill me-1"></i> <span id="sdPriceUnit">Starting from</span> <strong id="sdPrice">-</strong></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Details + Direct Service Contact Form -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="row g-5">
-        <!-- Left Content -->
+      <div class="row g-4 align-items-center">
         <div class="col-lg-7">
-          <div class="rounded-4 overflow-hidden shadow-sm mb-4" style="height: 360px;">
-            <img id="sdImage" src="" alt="Service Photo" class="w-100 h-100 object-fit-cover">
+          <span class="service-category-pill" id="sdCategory">Category</span>
+          <h1 id="sdTitle">Loading Service...</h1>
+          <p class="service-hero-desc" id="sdFullDesc"></p>
+          <div class="service-hero-meta">
+            <span><i class="bi bi-star-fill"></i> <strong id="sdRating">4.9</strong> (<span id="sdReviewsCount">0</span> reviews)</span>
+            <span><i class="bi bi-clock"></i> <strong id="sdDuration">-</strong></span>
+            <span><i class="bi bi-shield-check"></i> Verified specialists</span>
           </div>
-
-          <h3 class="mb-3">Service Overview</h3>
-          <p class="text-muted mb-4" id="sdFullDesc"></p>
-
-          <h4 class="mb-3">What's Included</h4>
-          <div class="bg-light p-4 rounded-4 border mb-4">
-            <ul class="detail-feature-list" id="sdIncludedList"></ul>
-          </div>
-
-          <h4 class="mb-3">Transparent Packages</h4>
-          <div class="row g-3 mb-4" id="sdPackagesGrid"></div>
-
-          <h4 class="mb-3">Frequently Asked Questions</h4>
-          <div class="accordion" id="sdFaqAccordion"></div>
         </div>
-
-        <!-- Right Sticky Contact Form (Service thake contact form) -->
         <div class="col-lg-5">
-          <div class="sticky-booking-card">
-            <span class="section-badge mb-2"><i class="bi bi-calendar2-check-fill"></i> Direct Service Booking</span>
-            <h4 class="mb-1">Request This Service</h4>
-            <p class="text-muted small mb-4">Base price shown — final cost can be discussed &amp; adjusted after inspection (আলোচনা সাপেক্ষে).</p>
-
-            <form id="serviceBookingForm" class="row g-3">
-              <div class="col-12">
-                <label class="form-label fw-medium">Selected Service</label>
-                <input type="text" class="form-control bg-light fw-semibold" id="sdFormServiceName" name="service" readonly>
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-medium">Choose Package</label>
-                <select class="form-select" id="sdFormPackage" name="package"></select>
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-medium">Your Full Name *</label>
-                <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label fw-medium">Phone / WhatsApp *</label>
-                <input type="tel" class="form-control" name="phone" placeholder="+880 1XXX-XXXXXX" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label fw-medium">Preferred Date *</label>
-                <input type="date" class="form-control" name="date" required>
-              </div>
-              <div class="col-12">
-                <label class="form-label fw-medium">Address &amp; Notes *</label>
-                <textarea class="form-control" name="notes" rows="3" placeholder="House/Flat no, area, and any specific issue..." required></textarea>
-              </div>
-              <div class="col-12">
-                <button type="submit" class="btn btn-primary btn-lg w-100">
-                  <i class="bi bi-check2-circle me-2"></i> Confirm Service Request
-                </button>
-              </div>
-            </form>
-            <div id="sdFormAlert" class="alert alert-success mt-3 d-none" role="alert"></div>
-
-            <div class="mt-4 pt-3 border-top text-center">
-              <small class="text-muted d-block">Need immediate help? Call us directly:</small>
-              <a href="tel:+8801700000000" class="fw-bold text-primary fs-5">+880 1700-000000</a>
+          <div class="service-hero-image">
+            <img id="sdImage" src="" alt="Service Photo">
+            <div class="service-price-float">
+              <small id="sdPriceUnit">Starting from</small>
+              <strong id="sdPrice">-</strong>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- How to book -->
+  <section class="booking-steps-section">
+    <div class="container">
+      <div class="booking-steps">
+        <div class="booking-step">
+          <span class="booking-step-number">1</span>
+          <div><small>How to order</small><strong>Select service</strong></div>
+        </div>
+        <div class="booking-step">
+          <span class="booking-step-number">2</span>
+          <div><small>How to order</small><strong>Choose schedule</strong></div>
+        </div>
+        <div class="booking-step">
+          <span class="booking-step-number">3</span>
+          <div><small>How to order</small><strong>Confirm booking</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Details -->
+  <section class="service-detail-section section-padding">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <div class="detail-content-card">
+            <div class="detail-section-heading">
+              <span>01</span>
+              <h3>What’s included</h3>
+            </div>
+            <ul class="detail-feature-list modern" id="sdIncludedList"></ul>
+          </div>
+
+          <div class="detail-content-card">
+            <div class="detail-section-heading">
+              <span>02</span>
+              <h3>Choose packages</h3>
+            </div>
+            <p class="text-muted small mb-3">Add one or more packages to the same booking. The estimate updates automatically.</p>
+            <div class="row g-3" id="sdPackagesGrid"></div>
+          </div>
+
+          <div class="detail-content-card">
+            <div class="detail-section-heading">
+              <span>03</span>
+              <h3>Add another service</h3>
+            </div>
+            <p class="text-muted small mb-3">Expand a service to see details, then add it to this booking.</p>
+            <div class="service-catalog" id="sdServiceCatalog"></div>
+          </div>
+
+          <div class="service-standards">
+            <div class="service-standard">
+              <i class="bi bi-shield-check"></i>
+              <div><strong>7-day service warranty</strong><small>Free follow-up for the same issue within 7 days.</small></div>
+            </div>
+            <div class="service-standard">
+              <i class="bi bi-person-check"></i>
+              <div><strong>Verified specialists</strong><small>Every assigned technician is ID and background verified.</small></div>
+            </div>
+            <div class="service-standard">
+              <i class="bi bi-headset"></i>
+              <div><strong>Support helpline</strong><small>Reschedule or request assistance from our service desk.</small></div>
+            </div>
+          </div>
+
+          <div class="detail-content-card faq-card">
+            <div class="detail-section-heading">
+              <span>04</span>
+              <h3>Frequently asked questions</h3>
+            </div>
+            <div class="accordion" id="sdFaqAccordion"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="sticky-booking-card" id="booking-card">
+            <span class="booking-card-label"><i class="bi bi-calendar2-check"></i> Direct booking</span>
+            <h4>Book this service</h4>
+            <p class="text-muted small">Choose your preferred date, time and address.</p>
+            <form id="serviceBookingForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-medium">Selected Service</label>
+                <input type="text" class="form-control bg-light fw-semibold" id="sdFormServiceName" name="service" readonly>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-medium">Selected Packages</label>
+                <div class="booking-added-services d-none" id="sdSelectedPackages">
+                  <ul id="sdSelectedPackageList"></ul>
+                </div>
+                <input type="hidden" name="package" id="sdFormPackage">
+                <small class="booking-selection-error" id="sdPackageError" role="alert"></small>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-medium">Full Name *</label>
+                <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-medium">Mobile / WhatsApp *</label>
+                <input type="tel" class="form-control" name="phone" placeholder="+880 1XXX-XXXXXX" required>
+              </div>
+              <div class="col-12">
+                <label for="sdScheduleDisplay" class="form-label fw-medium">Date &amp; time *</label>
+                <div class="input-group">
+                  <input type="text" class="form-control schedule-picker-trigger" id="sdScheduleDisplay" placeholder="Choose a date and time slot" readonly required>
+                  <button class="btn btn-outline-primary schedule-picker-open" type="button" data-bs-toggle="modal" data-bs-target="#schedulePickerModal" aria-label="Choose date and time">
+                    <i class="bi bi-calendar3"></i>
+                  </button>
+                </div>
+                <input type="hidden" name="date" id="sdScheduleDate">
+                <input type="hidden" name="timeslot" id="sdScheduleTime">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-medium">Service Address *</label>
+                <textarea class="form-control" name="notes" rows="3" placeholder="House/flat, road, area..." required></textarea>
+              </div>
+              <div class="booking-estimate">
+                <span>Estimated total</span>
+                <strong id="sdEstimatedPrice">-</strong>
+              </div>
+              <div class="booking-added-services d-none" id="sdAddedServices">
+                <small>Additional services</small>
+                <ul id="sdAddedServiceList"></ul>
+              </div>
+              <input type="hidden" name="addons" id="sdAddedServicesInput">
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                  Confirm booking <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </form>
+            <div id="sdFormAlert" class="alert alert-success mt-3 d-none" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Date and Time Slot Picker -->
+  <div class="modal fade schedule-picker-modal" id="schedulePickerModal" tabindex="-1" aria-labelledby="schedulePickerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="schedule-modal-kicker"><i class="bi bi-calendar2-check me-1"></i> Choose your schedule</span>
+            <h5 class="modal-title" id="schedulePickerTitle">When should we visit?</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="sdScheduleDateInput" class="form-label fw-semibold">Select a date</label>
+          <input type="date" class="form-control schedule-date-input" id="sdScheduleDateInput">
+          <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+            <label class="form-label fw-semibold mb-0">Available time slots</label>
+            <small class="text-muted">Dhaka time</small>
+          </div>
+          <div class="schedule-slot-grid" id="sdScheduleSlots">
+            <button type="button" class="schedule-slot" data-slot="8:00 AM – 10:00 AM"><i class="bi bi-sunrise"></i><span>8:00 AM</span><small>– 10:00 AM</small></button>
+            <button type="button" class="schedule-slot" data-slot="10:00 AM – 12:00 PM"><i class="bi bi-sun"></i><span>10:00 AM</span><small>– 12:00 PM</small></button>
+            <button type="button" class="schedule-slot" data-slot="2:00 PM – 4:00 PM"><i class="bi bi-brightness-high"></i><span>2:00 PM</span><small>– 4:00 PM</small></button>
+            <button type="button" class="schedule-slot" data-slot="4:00 PM – 6:00 PM"><i class="bi bi-sunset"></i><span>4:00 PM</span><small>– 6:00 PM</small></button>
+          </div>
+          <div class="schedule-picker-error" id="sdScheduleError" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary px-4" id="sdScheduleConfirm" disabled>Confirm schedule</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer">

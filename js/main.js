@@ -4,8 +4,21 @@
  * dynamic service-details.html, tip-details.html, reviews, and booking forms.
  */
 
+const SERVICE_LOCATION_STORAGE_KEY = "proserve:selected-area";
+const SERVICE_LOCATION_AREAS = [
+  "Uttara",
+  "Mirpur",
+  "Gulshan / Banani",
+  "Badda",
+  "Dhanmondi",
+  "Mohammadpur",
+  "Motijheel",
+  "Other Dhaka area"
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   initNavbarScroll();
+  initLocationPicker();
   initFloatingActions();
   initMobileAppSection();
   initHeroSwiper();
@@ -102,6 +115,137 @@ function initNavbarScroll() {
   if (!navbar) return;
   window.addEventListener("scroll", () => {
     navbar.classList.toggle("scrolled", window.scrollY > 30);
+  });
+}
+
+/* ---------- Service Location Picker ---------- */
+function getSavedServiceLocation() {
+  const savedLocation = localStorage.getItem(SERVICE_LOCATION_STORAGE_KEY);
+  return SERVICE_LOCATION_AREAS.includes(savedLocation) ? savedLocation : "";
+}
+
+function getAvailableServicesForLocation(location) {
+  if (!SERVICE_LOCATION_AREAS.includes(location) || typeof SERVICES_DATA === "undefined") return [];
+  return SERVICES_DATA.filter((service) => Array.isArray(service.packages));
+}
+
+function initLocationPicker() {
+  const navToggler = document.querySelector("#mainNavbar .navbar-toggler");
+  const navContainer = navToggler ? navToggler.parentElement : null;
+  if (!navContainer) return;
+
+  let selectedLocation = getSavedServiceLocation();
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "location-picker-trigger";
+  trigger.setAttribute("data-bs-toggle", "modal");
+  trigger.setAttribute("data-bs-target", "#serviceLocationModal");
+  trigger.setAttribute("aria-label", "Choose your service location");
+  trigger.innerHTML = '<i class="bi bi-geo-alt-fill"></i><span class="location-picker-current"></span><i class="bi bi-chevron-down location-picker-chevron"></i>';
+
+  const modal = document.createElement("div");
+  modal.className = "modal fade location-picker-modal";
+  modal.id = "serviceLocationModal";
+  modal.tabIndex = -1;
+  modal.setAttribute("aria-labelledby", "serviceLocationTitle");
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="serviceLocationForm">
+          <div class="modal-header">
+            <div>
+              <span class="location-modal-kicker"><i class="bi bi-geo-alt-fill me-1"></i> Service coverage</span>
+              <h2 class="modal-title" id="serviceLocationTitle">Choose your location</h2>
+              <p class="location-modal-subtitle">See which services are available in your area.</p>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <label for="serviceLocationSelect" class="form-label">Your Dhaka area</label>
+            <select class="form-select" id="serviceLocationSelect" required>
+              <option value="">Select an area</option>
+              ${SERVICE_LOCATION_AREAS.map((area) => `<option value="${area}">${area}</option>`).join("")}
+            </select>
+            <section class="location-coverage-preview mt-3" aria-live="polite">
+              <div class="location-coverage-heading">
+                <div>
+                  <small>Available services</small>
+                  <h3 id="serviceLocationCoverageTitle">Select an area</h3>
+                </div>
+                <span class="location-coverage-count d-none" id="serviceLocationCoverageCount"></span>
+              </div>
+              <p class="location-coverage-note" id="serviceLocationCoverageNote">Choose an area to view its service list.</p>
+              <div class="location-service-list" id="serviceLocationServiceList"></div>
+            </section>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary w-100" id="serviceLocationApply" disabled>Use this location</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  navContainer.append(trigger);
+  document.body.append(modal);
+
+  const currentLabel = trigger.querySelector(".location-picker-current");
+  const select = modal.querySelector("#serviceLocationSelect");
+  const applyButton = modal.querySelector("#serviceLocationApply");
+  const coverageTitle = modal.querySelector("#serviceLocationCoverageTitle");
+  const coverageNote = modal.querySelector("#serviceLocationCoverageNote");
+  const coverageCount = modal.querySelector("#serviceLocationCoverageCount");
+  const serviceList = modal.querySelector("#serviceLocationServiceList");
+
+  const updateTriggerLabel = () => {
+    currentLabel.textContent = selectedLocation || "Choose area";
+    trigger.setAttribute(
+      "aria-label",
+      selectedLocation ? `Service location: ${selectedLocation}. Change location` : "Choose your service location"
+    );
+  };
+
+  const renderLocationCoverage = (location) => {
+    const services = getAvailableServicesForLocation(location);
+    coverageTitle.textContent = location ? `Services in ${location}` : "Select an area";
+    coverageNote.textContent = location
+      ? "All listed services are currently shown as available in this Dhaka area. Confirm exact coverage with our team."
+      : "Choose an area to view its service list.";
+    coverageCount.textContent = services.length ? `${services.length} services` : "";
+    coverageCount.classList.toggle("d-none", services.length === 0);
+    serviceList.innerHTML = services
+      .map(
+        (service) => `
+          <div class="location-service-item">
+            <i class="bi bi-check-circle-fill"></i>
+            <span><strong>${service.title}</strong><small>${service.category}</small></span>
+          </div>`
+      )
+      .join("");
+    applyButton.disabled = services.length === 0;
+  };
+
+  updateTriggerLabel();
+  select.addEventListener("change", () => renderLocationCoverage(select.value));
+  modal.addEventListener("show.bs.modal", () => {
+    select.value = selectedLocation;
+    renderLocationCoverage(selectedLocation);
+  });
+
+  applyButton.addEventListener("click", () => {
+    if (!SERVICE_LOCATION_AREAS.includes(select.value)) return;
+    selectedLocation = select.value;
+    localStorage.setItem(SERVICE_LOCATION_STORAGE_KEY, selectedLocation);
+    updateTriggerLabel();
+    window.dispatchEvent(new CustomEvent("service-location-changed", { detail: { location: selectedLocation } }));
+
+    const rentCarZone = document.getElementById("rentCarZone");
+    if (rentCarZone && Array.from(rentCarZone.options).some((option) => option.text === selectedLocation)) {
+      rentCarZone.value = selectedLocation;
+    }
+
+    bootstrap.Modal.getOrCreateInstance(modal).hide();
   });
 }
 
@@ -206,9 +350,17 @@ function initServicesSection() {
   const searchInput = document.getElementById("serviceSearchInput");
   let activeCategory = "All";
   let searchQuery = "";
+  let activeLocation = getSavedServiceLocation();
+  const locationStatus = document.createElement("p");
+  locationStatus.className = "service-location-status d-none";
+  grid.before(locationStatus);
 
   function renderServices() {
+    const availableIds = activeLocation
+      ? new Set(getAvailableServicesForLocation(activeLocation).map((service) => service.id))
+      : null;
     const filtered = SERVICES_DATA.filter((svc) => {
+      const matchesLocation = !availableIds || availableIds.has(svc.id);
       const matchesCat = activeCategory === "All" || svc.category === activeCategory;
       const q = searchQuery.toLowerCase();
       const matchesSearch =
@@ -216,8 +368,13 @@ function initServicesSection() {
         svc.title.toLowerCase().includes(q) ||
         svc.category.toLowerCase().includes(q) ||
         svc.shortDesc.toLowerCase().includes(q);
-      return matchesCat && matchesSearch;
+      return matchesLocation && matchesCat && matchesSearch;
     });
+
+    locationStatus.textContent = activeLocation
+      ? `${filtered.length} service${filtered.length === 1 ? "" : "s"} available in ${activeLocation}`
+      : "";
+    locationStatus.classList.toggle("d-none", !activeLocation);
 
     if (filtered.length === 0) {
       grid.innerHTML = `
@@ -288,6 +445,11 @@ function initServicesSection() {
       scrollServicesIntoView();
     });
   }
+
+  window.addEventListener("service-location-changed", (event) => {
+    activeLocation = event.detail.location;
+    renderServices();
+  });
 
   renderServices();
 }

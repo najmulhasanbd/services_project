@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTipsSection();
   initReviewsSection();
   initContactForm();
+  initRentCarBookingModal();
   initServiceDetailsPage();
   initTipDetailsPage();
   initFooterVideo();
@@ -615,6 +616,42 @@ function initContactForm() {
       }
     });
   }
+}
+
+/* ---------- Rent a Car Booking Modal ---------- */
+function initRentCarBookingModal() {
+  const modal = document.getElementById("rentCarBookingModal");
+  const form = document.getElementById("rentCarBookingForm");
+  const nameInput = document.getElementById("rentCarName");
+  const dateInput = document.getElementById("rentCarDate");
+  const alertBox = document.getElementById("rentCarBookingAlert");
+  if (!modal || !form || !nameInput || !dateInput || !alertBox) return;
+
+  const now = new Date();
+  dateInput.min = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("-");
+
+  modal.addEventListener("shown.bs.modal", () => nameInput.focus());
+  modal.addEventListener("hidden.bs.modal", () => {
+    form.reset();
+    alertBox.textContent = "";
+    alertBox.classList.add("d-none");
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const date = String(formData.get("date") || "");
+    const time = String(formData.get("timeslot") || "");
+    const zone = String(formData.get("zone") || "");
+
+    alertBox.textContent = `Thanks, ${name}. Your Rent a Car request for ${date} (${time}) in ${zone} is ready. Our coordinator will confirm vehicle availability and the final fare.`;
+    alertBox.classList.remove("d-none");
+  });
 }
 
 /* ---------- Dynamic Service Details Page ---------- */

@@ -280,9 +280,9 @@
             <li><i class="bi bi-check-circle-fill"></i> Tell us your preferred travel date and time</li>
             <li><i class="bi bi-check-circle-fill"></i> Get a quote based on your trip details</li>
           </ul>
-          <a href="contact.html?service=Rent%20a%20Car" class="btn btn-primary btn-lg">
+          <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#rentCarBookingModal">
             Request a Quote <i class="bi bi-arrow-right ms-2"></i>
-          </a>
+          </button>
         </div>
         <div class="rent-car-visual">
           <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Car available for rental" loading="lazy">
@@ -506,6 +506,101 @@
             <small class="text-info" id="galleryModalLocation"></small>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rent a Car Booking Modal -->
+  <div class="modal fade rent-car-modal" id="rentCarBookingModal" tabindex="-1" aria-labelledby="rentCarBookingTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable rent-car-modal-dialog">
+      <div class="modal-content">
+        <form id="rentCarBookingForm">
+          <div class="modal-header">
+            <div>
+              <h2 class="modal-title" id="rentCarBookingTitle">Schedule your car rental</h2>
+              <p class="rent-car-modal-subtitle">Request a trip quote. Our team will confirm vehicle availability and fare.</p>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="rent-car-modal-summary">
+              <div class="rent-car-summary-icon"><i class="bi bi-car-front-fill"></i></div>
+              <div class="rent-car-summary-service">
+                <small>Selected service / package</small>
+                <strong>Rent a Car · Custom trip quote</strong>
+              </div>
+              <div class="rent-car-summary-fare">
+                <small>Fare / starting price</small>
+                <strong>Quote on request</strong>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="rentCarName" class="form-label">Your name *</label>
+                <input type="text" class="form-control" id="rentCarName" name="name" placeholder="e.g. Rahim Ahmed" required>
+              </div>
+              <div class="col-md-6">
+                <label for="rentCarPhone" class="form-label">Mobile number *</label>
+                <input type="tel" class="form-control" id="rentCarPhone" name="phone" placeholder="01XXXXXXXXX" required>
+              </div>
+              <div class="col-md-6">
+                <label for="rentCarZone" class="form-label">Pickup zone *</label>
+                <select class="form-select" id="rentCarZone" name="zone" required>
+                  <option value="">Select a Dhaka zone</option>
+                  <option>Uttara</option>
+                  <option>Mirpur</option>
+                  <option>Gulshan / Banani</option>
+                  <option>Badda</option>
+                  <option>Dhanmondi</option>
+                  <option>Mohammadpur</option>
+                  <option>Motijheel</option>
+                  <option>Other Dhaka area</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="rentCarDate" class="form-label">Service date *</label>
+                <input type="date" class="form-control" id="rentCarDate" name="date" required>
+              </div>
+              <div class="col-md-6">
+                <label for="rentCarTime" class="form-label">Time slot *</label>
+                <select class="form-select" id="rentCarTime" name="timeslot" required>
+                  <option value="">Choose a time</option>
+                  <option>08:00 – 10:00</option>
+                  <option>10:00 – 12:00</option>
+                  <option>12:00 – 14:00</option>
+                  <option>14:00 – 16:00</option>
+                  <option>16:00 – 18:00</option>
+                  <option>18:00 – 20:00</option>
+                  <option>Full day (confirm with team)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="rentCarPayment" class="form-label">Payment preference</label>
+                <select class="form-select" id="rentCarPayment" name="payment">
+                  <option value="">Discuss with coordinator</option>
+                  <option>Cash</option>
+                  <option>Mobile banking</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="rentCarRoute" class="form-label">Pickup address / destination *</label>
+                <input type="text" class="form-control" id="rentCarRoute" name="route" placeholder="Pickup point, destination and trip notes" required>
+              </div>
+              <div class="col-12">
+                <label for="rentCarPromo" class="form-label">Promo code <span class="text-muted">(optional)</span></label>
+                <input type="text" class="form-control" id="rentCarPromo" name="promo" placeholder="Enter promo code if you have one">
+              </div>
+            </div>
+            <div class="alert alert-success rent-car-modal-alert d-none mt-3" id="rentCarBookingAlert" role="status" aria-live="polite"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary w-100">
+              Request booking <i class="bi bi-check-circle ms-1"></i>
+            </button>
+            <small>We’ll contact you to confirm vehicle availability and the final fare.</small>
+          </div>
+        </form>
       </div>
     </div>
   </div>
